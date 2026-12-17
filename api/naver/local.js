@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const apiUrl = `https://openapi.naver.com/v1/search/local.json?query=${encodeURIComponent(
+    const apiUrl = `[https://openapi.naver.com/v1/search/local.json?query=$](https://openapi.naver.com/v1/search/local.json?query=$){encodeURIComponent(
       query
     )}&display=${display}&sort=random`;
 
