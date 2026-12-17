@@ -1,26 +1,22 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <!-- 네이버 지도 API -->
   <script
     type="text/javascript"
-    src="[https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=sp346p2qlm](https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=sp346p2qlm)"
+    src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=sp346p2qlm"
     onerror="window.__naverMapLoadError = true">
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>멍멍다이어리 - 반려견 유치원 & 커뮤니티 플랫폼</title>
-  <!-- Tailwind CSS -->
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <!-- Google Fonts: Gaegu (손글씨 느낌) & Pretendard -->
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap](https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap)" rel="stylesheet">
-  <link rel="stylesheet" as="style" crossorigin href="[https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css](https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css)" />
-  <!-- React & ReactDOM & Babel -->
-  <script crossorigin src="[https://unpkg.com/react@18/umd/react.production.min.js](https://unpkg.com/react@18/umd/react.production.min.js)"></script>
-  <script crossorigin src="[https://unpkg.com/react-dom@18/umd/react-dom.production.min.js](https://unpkg.com/react-dom@18/umd/react-dom.production.min.js)"></script>
-  <script src="[https://unpkg.com/@babel/standalone/babel.min.js](https://unpkg.com/@babel/standalone/babel.min.js)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <style>
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
@@ -54,7 +50,6 @@
   <script type="text/babel">
     const { useState, useRef, useEffect } = React;
 
-    // --- 감성분석 리뷰 JSON 데이터 (매우 좋음: 5, 좋음: 4, 보통: 3, 나쁨: 2, 매우 나쁨: 1) ---
     const SENTIMENT_LABELS = {
       5: "매우 좋음",
       4: "좋음",
@@ -237,53 +232,11 @@
       ...buildSentimentStats(item.name, item.fallbackScore)
     }));
 
-    // --- 아이콘 컴포넌트 ---
     const Icon = ({ name, className = "w-5 h-5" }) => {
       const icons = {
-        calendar: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-        ),
         chevronDown: (
           <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
             <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        ),
-        chevronLeft: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        ),
-        chevronRight: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        ),
-        download: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-        ),
-        check: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        ),
-        sparkles: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-            <path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z" />
-          </svg>
-        ),
-        plus: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
         ),
         community: (
@@ -323,37 +276,11 @@
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
-        ),
-        camera: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-            <circle cx="12" cy="13" r="4"></circle>
-          </svg>
-        ),
-        send: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
-            <line x1="22" y1="2" x2="11" y2="13"></line>
-            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-          </svg>
-        ),
-        chat: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
-        ),
-        note: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-          </svg>
         )
       };
       return icons[name] || null;
     };
 
-    // --- 어린이 크레파스 그림체 일러스트 SVG ---
     const CrayonDogIllustration = ({ type = "park" }) => {
       if (type === "snack") {
         return (
@@ -377,7 +304,6 @@
       );
     };
 
-    // --- 초기 샘플 데이터 ---
     const INITIAL_DIARIES = {
       "2026-12-11": {
         date: "2026-12-11",
@@ -387,22 +313,7 @@
         illustrationType: "park",
         content: "오늘 유치원에서 친구들이랑 빨간 공놀이를 햇다. 선생님이 간식도 주셔서 기분이 너무 조앗다!",
         teacherNote: "오늘 보리가 친구들과 잔디밭에서 신나게 뛰어놀았어요! 컨디션도 최고였습니다.",
-        messages: [
-          {
-            id: "m1",
-            sender: "teacher",
-            name: "이솔이 선생님",
-            text: "보리 어머니~ 오늘 보리 하원 준비 완료되었습니다!",
-            time: "오후 4:15"
-          }
-        ],
-        photos: [
-          {
-            id: "p1",
-            caption: "잔디밭에서 공 물고 달려오는 보리",
-            url: "[https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80)"
-          }
-        ]
+        photos: []
       }
     };
 
@@ -472,14 +383,13 @@
       return Array.isArray(data.items) ? data.items : [];
     }
 
-    // --- 페이지 2: 내 주변 (현재 위치 + 반경 설정 + 태그 필터 + 감성 점수순 정렬) ---
     function NearbyPage({ userAddress, showToast }) {
       const [radiusKm, setRadiusKm] = useState(1.0);
       const [searchQuery, setSearchQuery] = useState("");
       const [selectedCategory, setSelectedCategory] = useState("전체");
-      const [sortMode, setSortMode] = useState("sentiment"); // "sentiment" | "distance"
+      const [sortMode, setSortMode] = useState("sentiment");
       const [selectedPlaceId, setSelectedPlaceId] = useState("");
-      const [locationStatus, setLocationStatus] = useState("기본 기준 위치 (전남 순천시)");
+      const [locationStatus, setLocationStatus] = useState(`기본 기준 위치 (${userAddress || "전남 순천시"})`);
       const [regionKeyword, setRegionKeyword] = useState("순천");
       const [currentCoords, setCurrentCoords] = useState({ lat: 34.9506, lng: 127.4872 });
 
@@ -574,7 +484,7 @@
             if (mapInstanceRef.current && window.naver && window.naver.maps) {
               mapInstanceRef.current.setCenter(new window.naver.maps.LatLng(nextCoords.lat, nextCoords.lng));
             }
-            showToast("📍 현재 위치 기준으로 반경 거리를 갱신했습니다!");
+            if (showToast) showToast("📍 현재 위치 기준으로 반경 거리를 갱신했습니다!");
           },
           () => {
             setLocationStatus(`기본 기준 위치 (${userAddress || "전남 순천시"})`);
@@ -754,7 +664,7 @@
                 className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-gray-100 text-xs font-medium text-gray-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#03C75A]/50"
               />
               <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                <Icon className="w-4 h-4" name="search"/>
+                <Icon className="w-4 h-4" name="search" />
               </div>
               {searchQuery && (
                 <button
@@ -762,7 +672,7 @@
                   onClick={() => setSearchQuery("")}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                 >
-                  <Icon className="w-4 h-4" name="x"/>
+                  <Icon className="w-4 h-4" name="x" />
                 </button>
               )}
             </form>
@@ -914,7 +824,7 @@
       );
     }
 
-    function CommunityPage({ diaries, selectedDate, setSelectedDate, qnaList, itemsList }) {
+    function CommunityPage({ diaries, selectedDate, qnaList, itemsList }) {
       const [subMenu, setSubMenu] = useState("diary");
       const currentDiary = diaries[selectedDate] || Object.values(diaries)[0];
 
@@ -954,7 +864,7 @@
                 <span>{currentDiary.dogName}</span>
               </div>
               <div className="h-44 rounded-2xl overflow-hidden border border-amber-200">
-                <CrayonDogIllustration type="{currentDiary.illustrationType}"/>
+                <CrayonDogIllustration type={currentDiary.illustrationType} />
               </div>
               <p className="font-handwriting text-xl text-gray-800">{currentDiary.content}</p>
             </div>
@@ -1031,7 +941,7 @@
 
     function App() {
       const [currentRoute, setCurrentRoute] = useState("/nearby");
-      const [selectedDate, setSelectedDate] = useState("2026-12-11");
+      const [selectedDate] = useState("2026-12-11");
       const [diaries] = useState(INITIAL_DIARIES);
       const [qnaList] = useState(INITIAL_QNA);
       const [itemsList] = useState(INITIAL_ITEMS);
@@ -1067,14 +977,14 @@
 
             <main className="flex-1">
               {currentRoute === "/community" && (
-                <CommunityPage diaries="{diaries}" itemsList="{itemsList}" qnaList="{qnaList}" selectedDate="{selectedDate}" setSelectedDate="{setSelectedDate}"/>
+                <CommunityPage diaries={diaries} itemsList={itemsList} qnaList={qnaList} selectedDate={selectedDate} />
               )}
               {currentRoute === "/nearby" && (
-                <NearbyPage showToast="{showToast}" userAddress="{userInfo.address}"/>
+                <NearbyPage showToast={showToast} userAddress={userInfo.address} />
               )}
-              {currentRoute === "/notice" && <NoticePage notices="{notices}"/>}
+              {currentRoute === "/notice" && <NoticePage notices={notices} />}
               {currentRoute === "/auth" && (
-                <AuthPage setUserInfo="{setUserInfo}" showToast="{showToast}" userInfo="{userInfo}"/>
+                <AuthPage setUserInfo={setUserInfo} showToast={showToast} userInfo={userInfo} />
               )}
             </main>
 
@@ -1091,7 +1001,7 @@
                   currentRoute === "/notice" ? "text-amber-600 font-extrabold" : "text-gray-400"
                 }`}
               >
-                <Icon className="w-5 h-5" name="bell"/>
+                <Icon className="w-5 h-5" name="bell" />
                 <span className="text-[11px]">공지사항</span>
               </button>
 
@@ -1101,7 +1011,7 @@
                   currentRoute === "/nearby" ? "text-[#03C75A] font-extrabold" : "text-gray-400"
                 }`}
               >
-                <Icon className="w-5 h-5" name="mapPin"/>
+                <Icon className="w-5 h-5" name="mapPin" />
                 <span className="text-[11px]">내 주변</span>
               </button>
 
@@ -1111,7 +1021,7 @@
                   currentRoute === "/community" ? "text-amber-600 font-extrabold" : "text-gray-400"
                 }`}
               >
-                <Icon className="w-5 h-5" name="community"/>
+                <Icon className="w-5 h-5" name="community" />
                 <span className="text-[11px]">커뮤니티</span>
               </button>
 
@@ -1121,7 +1031,7 @@
                   currentRoute === "/auth" ? "text-amber-600 font-extrabold" : "text-gray-400"
                 }`}
               >
-                <Icon className="w-5 h-5" name="user"/>
+                <Icon className="w-5 h-5" name="user" />
                 <span className="text-[11px]">로그인</span>
               </button>
             </nav>
@@ -1131,7 +1041,7 @@
     }
 
     const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<App/>);
+    root.render(<App />);
   </script>
 </body>
 </html>
