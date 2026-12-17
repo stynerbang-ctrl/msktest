@@ -1,0 +1,82 @@
+/* App.jsx */
+
+.app-screen {
+  @apply min-h-screen flex justify-center bg-[#EAE4DC];
+}
+
+.app-phone {
+  @apply w-full max-w-[430px] min-h-screen bg-[#FFFBF2] shadow-2xl relative flex flex-col border-x border-amber-200/60;
+}
+
+.app-header {
+  @apply h-[56px] px-4 bg-white/95 backdrop-blur-sm border-b border-amber-100 flex items-center justify-between sticky top-0 z-30;
+}
+
+.app-brand {
+  @apply flex items-center gap-2 cursor-pointer;
+}
+
+.app-brand-logo {
+  @apply w-8 h-8 rounded-2xl bg-amber-400 flex items-center justify-center text-lg;
+}
+
+.app-brand-title {
+  @apply text-sm font-black text-amber-950 tracking-tight leading-none;
+}
+
+.app-brand-subtitle {
+  @apply text-[10px] font-semibold text-amber-600;
+}
+
+.app-role-button {
+  @apply px-3 py-1.5 rounded-full text-[11px] font-extrabold flex items-center gap-1 transition;
+}
+
+.app-role-switch {
+  @apply text-[9px] opacity-75;
+}
+
+.app-main {
+  @apply flex-1;
+}
+
+.app-toast {
+  @apply fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px] bg-gray-900/95 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl text-center;
+}
+
+.app-bottom-nav {
+  @apply fixed bottom-0 w-full max-w-[430px] bg-white/95 backdrop-blur-md border-t border-amber-100 px-2 py-2 grid grid-cols-4 z-30;
+}
+
+.app-tab {
+  @apply flex flex-col items-center gap-1 py-1 rounded-2xl transition;
+}
+
+.app-tab-icon {
+  @apply w-5 h-5;
+}
+
+.app-tab-label {
+  @apply text-[11px];
+}
+
+/* 상태에 따라 바뀌는 스타일 */
+.app-is-teacher.app-is-teacher {
+  @apply bg-amber-900 text-amber-100;
+}
+
+.app-is-owner.app-is-owner {
+  @apply bg-amber-100 text-amber-900;
+}
+
+.app-is-active.app-is-active {
+  @apply text-amber-600 font-extrabold;
+}
+
+.app-is-idle.app-is-idle {
+  @apply text-gray-400 font-medium hover:text-gray-600;
+}
+
+.app-is-nearby.app-is-nearby {
+  @apply text-[#03C75A] font-extrabold;
+}

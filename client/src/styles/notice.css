@@ -1,0 +1,166 @@
+/* pages/NoticePage.jsx */
+
+.notice-wrapper {
+  @apply pb-24;
+}
+
+.notice-toolbar {
+  @apply px-4 py-3 bg-[#FFFDF9] border-b border-amber-100 flex items-center justify-between sticky top-[56px] z-20;
+}
+
+.notice-tabs {
+  @apply flex gap-1.5 bg-amber-100/70 p-1 rounded-2xl;
+}
+
+.notice-tab {
+  @apply px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition;
+}
+
+.notice-write-button {
+  @apply flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold;
+}
+
+.notice-icon-small {
+  @apply w-3.5 h-3.5;
+}
+
+.notice-view {
+  @apply p-4 space-y-3;
+}
+
+.notice-card {
+  @apply bg-white p-4 rounded-2xl border border-amber-100 hover:border-amber-300 transition cursor-pointer space-y-2;
+}
+
+.notice-row-between {
+  @apply flex items-center justify-between;
+}
+
+.notice-inline-group {
+  @apply flex items-center gap-1.5;
+}
+
+.notice-badge {
+  @apply text-[10px] font-extrabold px-2.5 py-0.5 rounded-full;
+}
+
+.notice-pinned {
+  @apply text-[10px] font-bold text-amber-600;
+}
+
+.notice-muted-text {
+  @apply text-[11px] text-gray-400;
+}
+
+.notice-card-title {
+  @apply text-sm font-extrabold text-gray-800 leading-snug;
+}
+
+.notice-card-text {
+  @apply text-xs text-gray-500 line-clamp-2 leading-relaxed;
+}
+
+.notice-card-meta {
+  @apply pt-1 text-[11px] text-gray-400 font-medium;
+}
+
+.notice-overlay {
+  @apply fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4;
+}
+
+.notice-dialog {
+  @apply bg-white w-full max-w-[390px] rounded-3xl p-5 shadow-2xl space-y-4;
+}
+
+.notice-dialog-head {
+  @apply flex items-center justify-between border-b border-gray-100 pb-3;
+}
+
+.notice-dialog-badge {
+  @apply text-xs font-extrabold px-2.5 py-1 rounded-full;
+}
+
+.notice-close-button {
+  @apply p-1 rounded-full hover:bg-gray-100;
+}
+
+.notice-close-icon {
+  @apply w-5 h-5 text-gray-500;
+}
+
+.notice-dialog-title {
+  @apply text-base font-extrabold text-gray-900 leading-snug;
+}
+
+.notice-dialog-date {
+  @apply text-xs text-gray-400 mt-1;
+}
+
+.notice-dialog-body {
+  @apply bg-amber-50/50 p-4 rounded-2xl text-xs text-gray-700 leading-relaxed whitespace-pre-line;
+}
+
+.notice-dialog-button {
+  @apply w-full py-2.5 rounded-xl bg-amber-500 text-white font-bold text-xs;
+}
+
+.notice-overlay-2 {
+  @apply fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center;
+}
+
+.notice-write-sheet {
+  @apply bg-white w-full max-w-[430px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4;
+}
+
+.notice-write-title {
+  @apply font-extrabold text-base text-gray-900;
+}
+
+.notice-write-form {
+  @apply space-y-3;
+}
+
+.notice-form-row {
+  @apply flex gap-2;
+}
+
+.notice-tag-choice {
+  @apply flex-1 py-2 rounded-xl text-xs font-extrabold border;
+}
+
+.notice-title-input {
+  @apply w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold focus:outline-none;
+}
+
+.notice-body-input {
+  @apply w-full p-3.5 rounded-xl border border-gray-200 text-xs leading-relaxed focus:outline-none;
+}
+
+.notice-submit {
+  @apply w-full py-3 rounded-xl bg-amber-500 text-white font-extrabold text-xs shadow-md;
+}
+
+/* 상태에 따라 바뀌는 스타일 */
+.notice-tab-active.notice-tab-active {
+  @apply bg-white text-amber-950;
+}
+
+.notice-is-idle.notice-is-idle {
+  @apply text-amber-800/70 hover:text-amber-950;
+}
+
+.notice-is-event.notice-is-event {
+  @apply bg-rose-100 text-rose-700;
+}
+
+.notice-is-general.notice-is-general {
+  @apply bg-amber-100 text-amber-800;
+}
+
+.notice-tag-on.notice-tag-on {
+  @apply bg-amber-500 text-white border-amber-500;
+}
+
+.notice-tag-off.notice-tag-off {
+  @apply bg-gray-50 text-gray-600 border-gray-200;
+}
