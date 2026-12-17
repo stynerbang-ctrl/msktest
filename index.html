@@ -4,23 +4,23 @@
   <!-- 네이버 지도 API -->
   <script
     type="text/javascript"
-    src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=sp346p2qlm"
+    src="[https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=sp346p2qlm](https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=sp346p2qlm)"
     onerror="window.__naverMapLoadError = true">
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>멍멍다이어리 - 반려견 유치원 & 커뮤니티 플랫폼</title>
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
   <!-- Google Fonts: Gaegu (손글씨 느낌) & Pretendard -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap](https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap)" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="[https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css](https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css)" />
   <!-- React & ReactDOM & Babel -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script crossorigin src="[https://unpkg.com/react@18/umd/react.production.min.js](https://unpkg.com/react@18/umd/react.production.min.js)"></script>
+  <script crossorigin src="[https://unpkg.com/react-dom@18/umd/react-dom.production.min.js](https://unpkg.com/react-dom@18/umd/react-dom.production.min.js)"></script>
+  <script src="[https://unpkg.com/@babel/standalone/babel.min.js](https://unpkg.com/@babel/standalone/babel.min.js)"></script>
   <style>
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
@@ -55,57 +55,6 @@
     const { useState, useRef, useEffect } = React;
 
     // --- 감성분석 리뷰 JSON 데이터 (매우 좋음: 5, 좋음: 4, 보통: 3, 나쁨: 2, 매우 나쁨: 1) ---
-    const SENTIMENT_REVIEW_JSON = {
-      "바우라움 강아지유치원&호텔 메인캠퍼스": {
-        reviews: [
-          {
-            text: "시설이 넓고 쾌적해서 아이가 스트레스 없이 잘 놀고 왔어요. 선생님들도 너무 세심하십니다.",
-            sentiment: "매우 좋음",
-            score: 5
-          },
-          {
-            text: "매일 사진과 알림장으로 상태를 자세히 알려주셔서 안심하고 맡길 수 있었어요.",
-            sentiment: "매우 좋음",
-            score: 5
-          },
-          {
-            text: "운동장이 잘 되어 있어서 활동량 많은 아이에게 정말 좋았습니다.",
-            sentiment: "좋음",
-            score: 4
-          },
-          {
-            text: "전반적으로 만족스럽고 재방문 의사가 있습니다.",
-            sentiment: "좋음",
-            score: 4
-          }
-        ]
-      },
-      "스타몽 강아지유치원&애견호텔&미용": {
-        reviews: [
-          {
-            text: "미용이랑 호텔을 한 번에 이용할 수 있어서 편리했고 직원분들이 친절했어요.",
-            sentiment: "좋음",
-            score: 4
-          },
-          {
-            text: "케어를 꼼꼼하게 해주셔서 아이가 컨디션 좋게 돌아왔습니다.",
-            sentiment: "매우 좋음",
-            score: 5
-          },
-          {
-            text: "위생 관리가 잘 되어 있고 소통이 빨라서 좋았어요.",
-            sentiment: "좋음",
-            score: 4
-          },
-          {
-            text: "피크타임 대기 시간은 조금 있었지만 전반적으로 무난했습니다.",
-            sentiment: "보통",
-            score: 3
-          }
-        ]
-      }
-    };
-
     const SENTIMENT_LABELS = {
       5: "매우 좋음",
       4: "좋음",
@@ -114,27 +63,179 @@
       1: "매우 나쁨"
     };
 
-    function getSentimentSummary(placeName, fallbackScore = 4.0) {
-      const entry = SENTIMENT_REVIEW_JSON[placeName];
-      if (!entry || !Array.isArray(entry.reviews) || entry.reviews.length === 0) {
+    const FACILITY_REVIEW_JSON = {
+      "토리애견샵": {
+        reviews: [
+          { text: "유치원과 호텔, 미용까지 한 곳에서 케어받아 아이가 적응을 잘했어요.", sentiment: "매우 좋음", score: 5 },
+          { text: "선생님들이 친절하고 사진으로 일상을 자주 공유해주셔서 안심됐어요.", sentiment: "좋음", score: 4 },
+          { text: "놀이 공간이 깔끔하고 아이가 신나게 놀고 돌아왔습니다.", sentiment: "좋음", score: 4 }
+        ]
+      },
+      "펫몽드카페드봉": {
+        reviews: [
+          { text: "카페와 유치원/호텔 공간이 함께 있어 편하고 분위기가 좋아요.", sentiment: "좋음", score: 4 },
+          { text: "아이 컨디션을 세심하게 챙겨주셔서 만족스러웠습니다.", sentiment: "매우 좋음", score: 5 },
+          { text: "주말 방문 시 손님이 많아 조금 분주했지만 전반적으로 좋았어요.", sentiment: "보통", score: 3 }
+        ]
+      },
+      "애견명가": {
+        reviews: [
+          { text: "호텔링과 케어 경험이 풍부해 보여 믿고 맡길 수 있었어요.", sentiment: "좋음", score: 4 },
+          { text: "상담이 꼼꼼하고 아이 성향에 맞춰 안내해주셨습니다.", sentiment: "좋음", score: 4 }
+        ]
+      },
+      "정원동물병원": {
+        reviews: [
+          { text: "진료 설명이 자세하고 미용/관리 안내도 친절해서 좋았어요.", sentiment: "매우 좋음", score: 5 },
+          { text: "예약 후 방문하니 대기 흐름이 무난하고 깔끔했습니다.", sentiment: "좋음", score: 4 }
+        ]
+      },
+      "휴동물병원": {
+        reviews: [
+          { text: "동네에서 편하게 찾기 좋고 진료 안내가 차분했어요.", sentiment: "좋음", score: 4 },
+          { text: "기본 케어와 상담이 무난하게 진행되었습니다.", sentiment: "보통", score: 3 }
+        ]
+      },
+      "브루웍스": {
+        reviews: [
+          { text: "반려견 동반 안내가 명확하고 음료/공간 이용이 쾌적했어요.", sentiment: "좋음", score: 4 },
+          { text: "야외 공간 위주라 날씨 좋을 때 산책 겸 들르기 좋았습니다.", sentiment: "보통", score: 3 }
+        ]
+      },
+      "순천 해피펫 용품샵": {
+        reviews: [
+          { text: "사료와 간식, 산책용품 종류가 다양하고 고르기 편했어요.", sentiment: "좋음", score: 4 },
+          { text: "기호성 테스트나 제품 설명이 친절해서 도움이 됐습니다.", sentiment: "매우 좋음", score: 5 }
+        ]
+      }
+    };
+
+    function buildSentimentStats(placeName, fallbackScore = 4.0) {
+      const data = FACILITY_REVIEW_JSON[placeName];
+      if (!data || !Array.isArray(data.reviews) || data.reviews.length === 0) {
         const rounded = Math.min(5, Math.max(1, Math.round(fallbackScore)));
         return {
           sentimentScore: Number(fallbackScore.toFixed(2)),
           sentimentLabel: SENTIMENT_LABELS[rounded],
-          sentimentReviewCount: 0,
-          sentimentReviews: []
+          reviewCount: 0,
+          reviews: []
         };
       }
-      const sum = entry.reviews.reduce((acc, item) => acc + Number(item.score || 3), 0);
-      const avg = Number((sum / entry.reviews.length).toFixed(2));
+      const total = data.reviews.reduce((sum, r) => sum + Number(r.score || 3), 0);
+      const avg = Number((total / data.reviews.length).toFixed(2));
       const roundedAvg = Math.min(5, Math.max(1, Math.round(avg)));
       return {
         sentimentScore: avg,
         sentimentLabel: SENTIMENT_LABELS[roundedAvg],
-        sentimentReviewCount: entry.reviews.length,
-        sentimentReviews: entry.reviews
+        reviewCount: data.reviews.length,
+        reviews: data.reviews
       };
     }
+
+    function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function formatDistance(distanceKm) {
+      if (distanceKm < 1) {
+        return `${Math.round(distanceKm * 1000)}m`;
+      }
+      return `${distanceKm.toFixed(2)}km`;
+    }
+
+    const RAW_FACILITIES = [
+      {
+        id: "f-tori",
+        name: "토리애견샵",
+        category: "유치원",
+        address: "전남 순천시 우석로 96 (남정동)",
+        lat: 34.9522,
+        lng: 127.4885,
+        fallbackScore: 4.33,
+        hours: "매일 운영 (문의 필요)",
+        tags: ["유치원", "호텔", "미용", "블로그 후기 반영"]
+      },
+      {
+        id: "f-petmonde",
+        name: "펫몽드카페드봉",
+        category: "호텔",
+        address: "전남 순천시 팔마로 106-1",
+        lat: 34.9535,
+        lng: 127.4912,
+        fallbackScore: 4.0,
+        hours: "매일 운영 (문의 필요)",
+        tags: ["호텔", "유치원", "카페", "블로그 후기 반영"]
+      },
+      {
+        id: "f-myungga",
+        name: "애견명가",
+        category: "호텔",
+        address: "전남 순천시 연자로 (동외동)",
+        lat: 34.9489,
+        lng: 127.4841,
+        fallbackScore: 4.0,
+        hours: "매일 운영 (문의 필요)",
+        tags: ["호텔", "유치원", "케어 상담"]
+      },
+      {
+        id: "f-jungwon",
+        name: "정원동물병원",
+        category: "동물병원",
+        address: "전남 순천시 오천지구 인근",
+        lat: 34.9468,
+        lng: 127.4928,
+        fallbackScore: 4.5,
+        hours: "진료/미용 사전 예약 안내",
+        tags: ["동물병원", "미용 안내", "건강 관리"]
+      },
+      {
+        id: "f-hyu",
+        name: "휴동물병원",
+        category: "동물병원",
+        address: "전남 순천시 조례연동길 18",
+        lat: 34.9558,
+        lng: 127.4952,
+        fallbackScore: 3.5,
+        hours: "진료 시간 문의",
+        tags: ["동물병원", "진료/상담"]
+      },
+      {
+        id: "f-brew",
+        name: "브루웍스",
+        category: "출입가능시설",
+        address: "전남 순천시 역전길 61 (조곡동)",
+        lat: 34.9455,
+        lng: 127.4820,
+        fallbackScore: 3.5,
+        hours: "매일 10:00 - 22:00",
+        tags: ["출입가능시설", "애견동반 카페", "야외 좌석"]
+      },
+      {
+        id: "f-happypet",
+        name: "순천 해피펫 용품샵",
+        category: "반려견용품샵",
+        address: "전남 순천시 중앙로 인근",
+        lat: 34.9510,
+        lng: 127.4860,
+        fallbackScore: 4.5,
+        hours: "10:00 - 21:00",
+        tags: ["반려견용품샵", "사료/간식", "산책용품"]
+      }
+    ];
+
+    const ALL_FACILITIES = RAW_FACILITIES.map((item) => ({
+      ...item,
+      ...buildSentimentStats(item.name, item.fallbackScore)
+    }));
 
     // --- 아이콘 컴포넌트 ---
     const Icon = ({ name, className = "w-5 h-5" }) => {
@@ -247,98 +348,31 @@
             <line x1="16" y1="13" x2="8" y2="13"></line>
             <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
-        ),
-        heart: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-        ),
-        navigation: (
-          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
-          </svg>
         )
       };
       return icons[name] || null;
     };
 
-    // --- 어린이 크레파스 그림체 일러스트 SVG 컴포넌트 ---
+    // --- 어린이 크레파스 그림체 일러스트 SVG ---
     const CrayonDogIllustration = ({ type = "park" }) => {
       if (type === "snack") {
         return (
           <svg viewBox="0 0 400 250" className="w-full h-full bg-[#FFFDF7]">
-            <defs>
-              <filter id="crayon2" x="-5%" y="-5%" width="110%" height="110%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" />
-              </filter>
-            </defs>
             <rect x="0" y="0" width="400" height="250" fill="#FFF9E6" />
-            <path d="M0 190 Q100 185 200 192 T400 188 L400 250 L0 250 Z" fill="#FDE68A" filter="url(#crayon2)" />
-            <path d="M70 50 L75 65 L90 65 L78 75 L82 90 L70 80 L58 90 L62 75 L50 65 L65 65 Z" fill="#FBBF24" stroke="#D97706" strokeWidth="2.5" strokeLinejoin="round" filter="url(#crayon2)" />
-            <path d="M330 40 L334 50 L345 50 L336 57 L339 68 L330 61 L321 68 L324 57 L315 50 L326 50 Z" fill="#F472B6" stroke="#DB2777" strokeWidth="2" strokeLinejoin="round" filter="url(#crayon2)" />
-            <ellipse cx="275" cy="195" rx="48" ry="16" fill="#F87171" stroke="#B91C1C" strokeWidth="3" filter="url(#crayon2)" />
-            <circle cx="265" cy="184" r="13" fill="#F59E0B" stroke="#B45309" strokeWidth="2.5" filter="url(#crayon2)" />
-            <circle cx="285" cy="182" r="14" fill="#FBBF24" stroke="#B45309" strokeWidth="2.5" filter="url(#crayon2)" />
-            <circle cx="275" cy="173" r="12" fill="#F59E0B" stroke="#B45309" strokeWidth="2.5" filter="url(#crayon2)" />
-            <ellipse cx="155" cy="160" rx="38" ry="44" fill="#EAB308" stroke="#78350F" strokeWidth="3.5" filter="url(#crayon2)" />
-            <circle cx="155" cy="105" r="36" fill="#FACC15" stroke="#78350F" strokeWidth="3.5" filter="url(#crayon2)" />
-            <path d="M124 85 Q105 95 112 125 Q125 120 130 100 Z" fill="#A16207" stroke="#78350F" strokeWidth="3" filter="url(#crayon2)" />
-            <path d="M186 85 Q205 95 198 125 Q185 120 180 100 Z" fill="#A16207" stroke="#78350F" strokeWidth="3" filter="url(#crayon2)" />
+            <path d="M0 190 Q100 185 200 192 T400 188 L400 250 L0 250 Z" fill="#FDE68A" />
+            <circle cx="155" cy="105" r="36" fill="#FACC15" stroke="#78350F" strokeWidth="3.5" />
             <circle cx="143" cy="100" r="5" fill="#1F2937" />
-            <circle cx="141" cy="98" r="1.8" fill="#FFFFFF" />
             <circle cx="169" cy="100" r="5" fill="#1F2937" />
-            <circle cx="167" cy="98" r="1.8" fill="#FFFFFF" />
             <ellipse cx="156" cy="112" rx="6" ry="4.5" fill="#1F2937" />
-            <path d="M146 121 Q156 132 166 121" fill="none" stroke="#78350F" strokeWidth="3" strokeLinecap="round" />
-            <path d="M152 125 Q156 136 161 125" fill="#FB7185" stroke="#BE123C" strokeWidth="2" />
-            <path d="M215 110 C215 102, 203 102, 203 111 C203 118, 215 126, 215 126 C215 126, 227 118, 227 111 C227 102, 215 102, 215 110 Z" fill="#F43F5E" filter="url(#crayon2)" />
           </svg>
         );
       }
-
       return (
         <svg viewBox="0 0 400 250" className="w-full h-full bg-[#FFFDF7]">
-          <defs>
-            <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" />
-            </filter>
-          </defs>
           <rect x="0" y="0" width="400" height="175" fill="#E0F2FE" />
-          <circle cx="58" cy="48" r="24" fill="#FACC15" stroke="#EA580C" strokeWidth="3.5" filter="url(#crayon)" />
-          <g stroke="#EA580C" strokeWidth="3" strokeLinecap="round" filter="url(#crayon)">
-            <line x1="58" y1="12" x2="58" y2="20" />
-            <line x1="58" y1="76" x2="58" y2="84" />
-            <line x1="22" y1="48" x2="30" y2="48" />
-            <line x1="86" y1="48" x2="94" y2="48" />
-            <line x1="33" y1="23" x2="39" y2="29" />
-            <line x1="77" y1="67" x2="83" y2="73" />
-            <line x1="83" y1="23" x2="77" y2="29" />
-            <line x1="39" y1="67" x2="33" y2="73" />
-          </g>
-          <path d="M275 55 Q285 38 302 45 Q318 33 332 48 Q348 48 345 64 Q332 72 280 68 Q265 65 275 55 Z" fill="#FFFFFF" stroke="#60A5FA" strokeWidth="2.8" filter="url(#crayon)" />
-          <path d="M0 165 Q120 148 240 162 T400 155 L400 250 L0 250 Z" fill="#86EFAC" stroke="#22C55E" strokeWidth="3" filter="url(#crayon)" />
-          <circle cx="305" cy="188" r="21" fill="#F87171" stroke="#B91C1C" strokeWidth="3" filter="url(#crayon)" />
-          <path d="M292 178 Q305 190 318 178" fill="none" stroke="#FEF08A" strokeWidth="2.5" filter="url(#crayon)" />
-          <path d="M122 155 Q95 135 102 122" fill="none" stroke="#92400E" strokeWidth="7" strokeLinecap="round" filter="url(#crayon)" />
-          <ellipse cx="165" cy="165" rx="45" ry="30" fill="#FDE047" stroke="#854D0E" strokeWidth="3.5" filter="url(#crayon)" />
-          <line x1="135" y1="188" x2="128" y2="215" stroke="#854D0E" strokeWidth="6" strokeLinecap="round" filter="url(#crayon)" />
-          <line x1="152" y1="190" x2="155" y2="218" stroke="#854D0E" strokeWidth="6" strokeLinecap="round" filter="url(#crayon)" />
-          <line x1="185" y1="190" x2="182" y2="218" stroke="#854D0E" strokeWidth="6" strokeLinecap="round" filter="url(#crayon)" />
-          <line x1="200" y1="186" x2="212" y2="212" stroke="#854D0E" strokeWidth="6" strokeLinecap="round" filter="url(#crayon)" />
-          <circle cx="212" cy="132" r="33" fill="#FACC15" stroke="#854D0E" strokeWidth="3.5" filter="url(#crayon)" />
-          <path d="M188 110 Q172 122 178 145 Q192 140 194 122 Z" fill="#A16207" stroke="#854D0E" strokeWidth="3" filter="url(#crayon)" />
-          <path d="M235 110 Q252 122 246 145 Q232 140 230 122 Z" fill="#A16207" stroke="#854D0E" strokeWidth="3" filter="url(#crayon)" />
-          <path d="M198 126 Q203 119 208 126" fill="none" stroke="#1F2937" strokeWidth="3" strokeLinecap="round" />
-          <path d="M218 126 Q223 119 228 126" fill="none" stroke="#1F2937" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="213" cy="135" r="5" fill="#1F2937" />
-          <path d="M204 143 Q213 153 222 143" fill="none" stroke="#854D0E" strokeWidth="2.8" strokeLinecap="round" />
-          <path d="M210 147 Q214 157 219 147" fill="#FB7185" stroke="#BE123C" strokeWidth="2" />
-          <circle cx="70" cy="205" r="6" fill="#F472B6" filter="url(#crayon)" />
-          <circle cx="70" cy="205" r="2.5" fill="#FACC15" />
-          <circle cx="355" cy="212" r="7" fill="#C084FC" filter="url(#crayon)" />
-          <circle cx="355" cy="212" r="3" fill="#FACC15" />
+          <circle cx="58" cy="48" r="24" fill="#FACC15" stroke="#EA580C" strokeWidth="3.5" />
+          <path d="M0 165 Q120 148 240 162 T400 155 L400 250 L0 250 Z" fill="#86EFAC" stroke="#22C55E" strokeWidth="3" />
+          <circle cx="212" cy="132" r="33" fill="#FACC15" stroke="#854D0E" strokeWidth="3.5" />
         </svg>
       );
     };
@@ -351,76 +385,22 @@
         weather: "☀️ 맑음",
         title: "신나는 공놀이 시간!",
         illustrationType: "park",
-        content: "오늘 유치원에서 친구들이랑 빨간 공놀이를 햇다. 선생님이 간식도 주셔서 기분이 너무 조앗다. 내일도 또 유치원 오고십다!",
-        teacherNote: "오늘 보리가 친구 '초코'와 잔디밭에서 30분 동안 신나게 뛰어놀았어요! 배변 상태도 아주 좋고, 점심 사료도 한 그릇 뚝딱 비웠습니다. 하원 후 푹 잘 예정이에요 😊",
+        content: "오늘 유치원에서 친구들이랑 빨간 공놀이를 햇다. 선생님이 간식도 주셔서 기분이 너무 조앗다!",
+        teacherNote: "오늘 보리가 친구들과 잔디밭에서 신나게 뛰어놀았어요! 컨디션도 최고였습니다.",
         messages: [
           {
             id: "m1",
             sender: "teacher",
             name: "이솔이 선생님",
-            text: "보리 어머니~ 오늘 보리 하원할 때 여벌 패딩 챙겨서 가방에 넣어두었습니다! 혹시 내일 간식 알레르기 체크할 부분 있을까요?",
+            text: "보리 어머니~ 오늘 보리 하원 준비 완료되었습니다!",
             time: "오후 4:15"
-          },
-          {
-            id: "m2",
-            sender: "owner",
-            name: "보리 보호자님",
-            text: "선생님 오늘도 감사해요! 보리가 너무 신나 보여서 다행이에요ㅎㅎ 닭고기 간식만 조금 줄여주시면 감사하겠습니다!",
-            time: "오후 4:28"
-          },
-          {
-            id: "m3",
-            sender: "teacher",
-            name: "이솔이 선생님",
-            text: "네 확인했습니다! 내일은 연어랑 고구마 트릿으로 챙겨줄게요 🐾",
-            time: "오후 4:31"
           }
         ],
         photos: [
           {
             id: "p1",
             caption: "잔디밭에서 공 물고 달려오는 보리",
-            url: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80"
-          },
-          {
-            id: "p2",
-            caption: "친구들이랑 간식 기다리는 중!",
-            url: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80"
-          },
-          {
-            id: "p3",
-            caption: "오후 낮잠 시간 꿀잠 자는 모습",
-            url: "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=800&q=80"
-          }
-        ]
-      },
-      "2026-12-08": {
-        date: "2026-12-08",
-        dogName: "보리 (골든리트리버)",
-        weather: "⛅ 구름조금",
-        title: "맛있는 고구마 간식 먹은 날",
-        illustrationType: "snack",
-        content: "선생님이 노란 고구마 간식을 주셧다. 기다려를 꾹 참고 먹어서 칭찬을 마니 바닷다. 너무 마싯어서 꼬리가 프로펠러처럼 돌아갓다!",
-        teacherNote: "노즈워크 놀이와 '기다려' 훈련을 아주 훌륭하게 해냈습니다! 친구들과 양보하며 간식을 먹는 모습이 정말 기특했어요.",
-        messages: [
-          {
-            id: "m201",
-            sender: "owner",
-            name: "보리 보호자님",
-            text: "집에서도 '기다려' 해봤는데 진짜 잘하네요! 유치원 교육 효과가 대단해요 👍",
-            time: "오후 6:10"
-          }
-        ],
-        photos: [
-          {
-            id: "p201",
-            caption: "기다려 훈련 집중하는 보리",
-            url: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80"
-          },
-          {
-            id: "p202",
-            caption: "간식 먹고 신난 표정",
-            url: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80"
+            url: "[https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80)"
           }
         ]
       }
@@ -433,48 +413,7 @@
         title: "산책 후에 앞발을 계속 핥는데 병원 가봐야 할까요?",
         author: "초코누나 · 푸들 3살",
         time: "25분 전",
-        views: 42,
-        content: "오늘 오후 산책 다녀온 뒤로 왼쪽 앞발바닥 사이를 계속 핥고 있어요. 육안으로 보면 살짝 붉은 기만 있고 가시는 안 보이는데 습진일까요?",
-        answers: [
-          {
-            id: "a1",
-            author: "두부엄마 · 말티즈 5살",
-            text: "겨울철 제설제나 찬 바닥 밟고 나서 지간염 올라오는 경우가 많더라고요! 넥카라 씌워주시고 내일 오전에도 계속 핥으면 병원 가보시는 게 좋아요.",
-            time: "18분 전"
-          },
-          {
-            id: "a2",
-            author: "보리 보호자님 · 골든리트리버",
-            text: "저희 보리도 그랬는데 발 씻기고 드라이기로 바짝 말려준 뒤 수의사 처방 연고 바르니까 금방 가라앉았어요!",
-            time: "10분 전"
-          }
-        ]
-      },
-      {
-        id: "q2",
-        tag: "식사/영양",
-        title: "사료 토(노란 위액 토) 아침 공복에 한 번 했는데 괜찮나요?",
-        author: "콩이아빠 · 시바이누 2살",
-        time: "2시간 전",
-        views: 89,
-        content: "아침 7시쯤 일어나자마자 노란 거품 토를 한 번 했습니다. 그 이후엔 컨디션도 멀쩡하고 물도 잘 마시고 간식도 찾는데 공복토일까요?",
-        answers: [
-          {
-            id: "a21",
-            author: "몽실언니 · 비숑 4살",
-            text: "공복 시간이 길어지면 노란 담즙토를 자주 해요! 자기 전에 사료 10~15알 정도 소량 급여하시면 공복토 예방에 효과적입니다.",
-            time: "1시간 전"
-          }
-        ]
-      },
-      {
-        id: "q3",
-        tag: "행동/훈련",
-        title: "대형견 유치원 처음 보낼 때 분리불안 완화 팁 있나요?",
-        author: "루이맘 · 사모예드 1살",
-        time: "어제",
-        views: 115,
-        content: "다음 주부터 대형견 전문 유치원에 주 2회 등원 예정인데 보호자랑 떨어지는 걸 무서워해서 걱정이에요.",
+        content: "산책 후 앞발바닥 사이를 계속 핥고 있어요.",
         answers: []
       }
     ];
@@ -483,203 +422,16 @@
       {
         id: "i1",
         category: "사료/간식",
-        title: "눈물자국 싹 잡힌 가수분해 연어 사료 추천 & 최저가 공유!",
-        itemName: "네이처스 프로텍션 화이트독 연어 1.5kg",
+        title: "가수분해 연어 사료 추천!",
+        itemName: "화이트독 연어 1.5kg",
         price: "28,900원",
         author: "망고언니 · 말티푸",
         time: "1시간 전",
         likes: 19,
-        content: "알레르기 때문에 눈물 폭발하던 아이인데 이 사료로 바꾸고 3주 만에 눈물자국이 옅어졌어요. 온라인 몰 쿠폰 적용하면 2만원대 후반에 구매 가능합니다!",
-        comments: [
-          { id: "c1", author: "초코누나", text: "오 저도 찾고 있었는데 알갱이 크기는 작은 편인가요?", time: "40분 전" },
-          { id: "c2", author: "망고언니", text: "네! 소형견도 씹기 좋은 미니 키블 사이즈예요~", time: "32분 전" }
-        ]
-      },
-      {
-        id: "i2",
-        category: "의류/하네스",
-        title: "대형견(28kg) 겨울 패딩 올인원 어디 브랜드가 핏 예쁜가요?",
-        itemName: "대형견 방수 경량 패딩 질문",
-        price: "가격대 5~8만원선 추천 부탁",
-        author: "보리 보호자님 · 골든리트리버",
-        time: "3시간 전",
-        likes: 11,
-        content: "가슴둘레가 큰 리트리버라 일반 XL는 꽉 끼네요 ㅠㅠ 활동성 좋고 배 부분 털 안 젖는 대형견 패딩 브랜드 추천 부탁드려요!",
-        comments: [
-          { id: "c21", author: "루이맘", text: "허타(Hurtta) 익스트림 워머나 러프웨어 파우더하운드 추천드려요! 가슴둘레 조절이 엄청 넉넉해요.", time: "2시간 전" }
-        ]
-      },
-      {
-        id: "i3",
-        category: "장난감/용품",
-        title: "분리불안 노즈워크 코담요 가성비 끝판왕 후기",
-        itemName: "해바라기 대형 노즈워크 매트",
-        price: "19,500원",
-        author: "두부엄마 · 말티즈",
-        time: "어제",
-        likes: 27,
-        content: "세탁기 돌려도 보풀 안 일어나고 간식 숨길 곳이 많아서 20분은 기본으로 킁킁거려요. 강추합니다!",
+        content: "기호성이 좋고 눈물 관리에 도움이 되었어요.",
         comments: []
       }
     ];
-
-    const RAW_NEARBY_PLACES = [
-      {
-        id: "pl-bauraum",
-        name: "바우라움 강아지유치원&호텔 메인캠퍼스",
-        category: "유치원",
-        dogSize: "전체",
-        address: "서울 강남구 역삼동 인근 (블로그 후기 감성분석 대상)",
-        distance: "460m",
-        rating: "4.8",
-        reviews: 4,
-        fallbackScore: 4.5,
-        hours: "08:00 - 20:00",
-        tags: ["유치원&호텔", "감성분석 반영", "케어 만족도"],
-        x: 52,
-        y: 41
-      },
-      {
-        id: "pl-starmong",
-        name: "스타몽 강아지유치원&애견호텔&미용",
-        category: "유치원",
-        dogSize: "전체",
-        address: "서울 강남구 역삼동 인근 (블로그 후기 감성분석 대상)",
-        distance: "590m",
-        rating: "4.0",
-        reviews: 4,
-        fallbackScore: 4.0,
-        hours: "09:00 - 20:00",
-        tags: ["유치원&호텔&미용", "감성분석 반영", "원스톱 케어"],
-        x: 36,
-        y: 48
-      },
-      {
-        id: "pl1",
-        name: "햇살반 대형견 전문 유치원",
-        category: "유치원",
-        dogSize: "대형견",
-        address: "서울 강남구 역삼로 124 (회원 주소에서 350m)",
-        distance: "350m",
-        rating: "4.9",
-        reviews: 142,
-        fallbackScore: 4.85,
-        hours: "08:00 - 20:00",
-        tags: ["15kg 이상 대형견 전용", "천연잔디 운동장", "픽드랍 가능"],
-        x: 48,
-        y: 38
-      },
-      {
-        id: "pl2",
-        name: "포근포근 소형견 데이케어 유치원",
-        category: "유치원",
-        dogSize: "소형견",
-        address: "서울 강남구 테헤란로 21길 18 (회원 주소에서 520m)",
-        distance: "520m",
-        rating: "4.8",
-        reviews: 98,
-        fallbackScore: 4.35,
-        hours: "08:30 - 20:30",
-        tags: ["7kg 미만 소형견 전용", "미끄럼방지 매트", "1:5 케어"],
-        x: 68,
-        y: 30
-      },
-      {
-        id: "pl3",
-        name: "해피테일 중형견 플레이 유치원",
-        category: "유치원",
-        dogSize: "중형견",
-        address: "서울 강남구 논현로 85길 32 (회원 주소에서 680m)",
-        distance: "680m",
-        rating: "4.9",
-        reviews: 116,
-        fallbackScore: 4.65,
-        hours: "08:00 - 21:00",
-        tags: ["7~15kg 중형견 맞춤", "어질리티 프로그램", "CCTV 실시간"],
-        x: 30,
-        y: 55
-      },
-      {
-        id: "pl4",
-        name: "24시 멍멍메디컬 동물의료센터",
-        category: "동물병원",
-        dogSize: null,
-        address: "서울 강남구 역삼로 158 (회원 주소에서 410m)",
-        distance: "410m",
-        rating: "4.9",
-        reviews: 310,
-        fallbackScore: 4.7,
-        hours: "24시간 연중무휴",
-        tags: ["24시 응급진료", "대형견 전용 입원실", "내과/정형외과"],
-        x: 62,
-        y: 52
-      },
-      {
-        id: "pl5",
-        name: "스위트포즈 펫 호텔 & 스파",
-        category: "호텔",
-        dogSize: null,
-        address: "서울 강남구 언주로 93길 14 (회원 주소에서 750m)",
-        distance: "750m",
-        rating: "4.8",
-        reviews: 84,
-        fallbackScore: 4.25,
-        hours: "24시간 상주 관리",
-        tags: ["개별 스위트룸", "1일 2회 산책", "아로마 탄산스파"],
-        x: 24,
-        y: 32
-      },
-      {
-        id: "pl6",
-        name: "가위손 댕댕이 스트레스프리 미용실",
-        category: "미용실",
-        dogSize: null,
-        address: "서울 강남구 도곡로 37길 21 (회원 주소에서 490m)",
-        distance: "490m",
-        rating: "4.9",
-        reviews: 165,
-        fallbackScore: 4.6,
-        hours: "10:00 - 19:00",
-        tags: ["가위컷 전문", "통유리 오픈미용실", "대형견 목욕 가능"],
-        x: 74,
-        y: 66
-      },
-      {
-        id: "pl7",
-        name: "멍냥마켓 프리미엄 펫용품점",
-        category: "용품점",
-        dogSize: null,
-        address: "서울 강남구 역삼로 112 (회원 주소에서 280m)",
-        distance: "280m",
-        rating: "4.7",
-        reviews: 73,
-        fallbackScore: 3.9,
-        hours: "10:00 - 22:00",
-        tags: ["수제간식 시식존", "하네스 피팅 가능", "동반입장"],
-        x: 42,
-        y: 64
-      },
-      {
-        id: "pl8",
-        name: "브런치카페 멍플레이스 (애견동반)",
-        category: "동반시설",
-        dogSize: null,
-        address: "서울 강남구 테헤란로 19길 40 (회원 주소에서 610m)",
-        distance: "610m",
-        rating: "4.8",
-        reviews: 204,
-        fallbackScore: 4.4,
-        hours: "09:30 - 21:30",
-        tags: ["전 견종 실내동반", "멍푸치노 무료", "루프탑 테라스"],
-        x: 56,
-        y: 22
-      }
-    ];
-
-    const NEARBY_PLACES = RAW_NEARBY_PLACES.map((place) => ({
-      ...place,
-      ...getSentimentSummary(place.name, place.fallbackScore ?? 4.0)
-    }));
 
     const INITIAL_NOTICES = [
       {
@@ -689,2372 +441,611 @@
         date: "2026.12.10",
         author: "김하늘 원장선생님",
         pinned: true,
-        content: "안녕하세요, 멍멍유치원 보호자님! 날씨가 많이 쌀쌀해졌습니다. 아이들이 야외 잔디밭 활동 시 체온이 떨어지지 않도록 따뜻한 외투를 가방에 함께 챙겨 보내주시면 감사하겠습니다."
-      },
-      {
-        id: 2,
-        category: "행사 안내",
-        title: "🎄 2026 멍멍 크리스마스 파티 & 산타 포토존 안내",
-        date: "2026.12.09",
-        author: "이솔이 선생님",
-        pinned: true,
-        content: "12월 24일(목) 유치원에서 크리스마스 특별 파티가 열립니다! 산타 망토를 입은 아이들의 기념 촬영과 수제 멍푸치노 간식 파티가 준비되어 있으니 많은 기대 부탁드려요!"
-      },
-      {
-        id: 3,
-        category: "공지사항",
-        title: "월간 심장사상충 및 외부기생충 예방접종 확인 요청",
-        date: "2026.12.04",
-        author: "김하늘 원장선생님",
-        pinned: false,
-        content: "매월 1회 진행되는 심장사상충 예방약 복용 여부를 그림일기 소통창이나 선생님께 알려주세요. 안전한 유치원 생활을 위해 협조 부탁드립니다."
+        content: "따뜻한 외투를 가방에 함께 챙겨 보내주세요."
       }
     ];
 
-    // --- 달력 모달 컴포넌트 ---
-    function CalendarModal({ selectedDate, diaryDates, onSelectDate, onClose }) {
-      const [year, month, day] = selectedDate.split("-").map(Number);
-      const [viewYear, setViewYear] = useState(year);
-      const [viewMonth, setViewMonth] = useState(month);
-      const [isEditingYM, setIsEditingYM] = useState(false);
-      const [inputYear, setInputYear] = useState(String(year));
-      const [inputMonth, setInputMonth] = useState(String(month).padStart(2, "0"));
-
-      const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
-      const firstDayOfWeek = new Date(viewYear, viewMonth - 1, 1).getDay();
-
-      const handleApplyYM = (e) => {
-        e.preventDefault();
-        const parsedY = parseInt(inputYear, 10);
-        const parsedM = parseInt(inputMonth, 10);
-        if (parsedY >= 2000 && parsedY <= 2099 && parsedM >= 1 && parsedM <= 12) {
-          setViewYear(parsedY);
-          setViewMonth(parsedM);
-          setIsEditingYM(false);
-        } else {
-          alert("올바른 연도(2000~2099)와 월(1~12)을 입력해주세요.");
-        }
-      };
-
-      const prevMonth = () => {
-        if (viewMonth === 1) {
-          setViewYear(viewYear - 1);
-          setViewMonth(12);
-        } else {
-          setViewMonth(viewMonth - 1);
-        }
-      };
-
-      const nextMonth = () => {
-        if (viewMonth === 12) {
-          setViewYear(viewYear + 1);
-          setViewMonth(1);
-        } else {
-          setViewMonth(viewMonth + 1);
-        }
-      };
-
-      const formattedHeaderDate = `${viewYear}.${String(viewMonth).padStart(2, "0")}.${String(day).padStart(2, "0")}`;
-
-      const cells = [];
-      for (let i = 0; i < firstDayOfWeek; i++) cells.push(null);
-      for (let d = 1; d <= daysInMonth; d++) cells.push(d);
-
-      return (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-white w-full max-w-[380px] rounded-3xl shadow-2xl overflow-hidden border border-amber-100">
-            <div className="bg-amber-400 px-5 py-4 text-amber-950 flex items-center justify-between">
-              <div>
-                <p className="text-[11px] font-semibold opacity-80">터치해서 년·월 직접 입력</p>
-                {!isEditingYM ? (
-                  <button
-                    onClick={() => {
-                      setInputYear(String(viewYear));
-                      setInputMonth(String(viewMonth).padStart(2, "0"));
-                      setIsEditingYM(true);
-                    }}
-                    className="flex items-center gap-1.5 text-xl font-extrabold tracking-tight hover:bg-amber-300/60 px-2 py-0.5 -ml-2 rounded-lg transition"
-                  >
-                    <span>{formattedHeaderDate}</span>
-                    <Icon name="chevronDown" className="w-4 h-4" />
-                  </button>
-                ) : (
-                  <form onSubmit={handleApplyYM} className="flex items-center gap-1.5 mt-1">
-                    <input
-                      type="number"
-                      value={inputYear}
-                      onChange={(e) => setInputYear(e.target.value)}
-                      className="w-20 px-2 py-1 rounded-lg bg-white text-gray-900 font-bold text-sm text-center focus:outline-none"
-                    />
-                    <span className="font-bold">년</span>
-                    <input
-                      type="number"
-                      value={inputMonth}
-                      onChange={(e) => setInputMonth(e.target.value)}
-                      className="w-14 px-2 py-1 rounded-lg bg-white text-gray-900 font-bold text-sm text-center focus:outline-none"
-                    />
-                    <span className="font-bold">월</span>
-                    <button
-                      type="submit"
-                      className="ml-1 px-2.5 py-1 bg-amber-900 text-white text-xs font-bold rounded-lg"
-                    >
-                      이동
-                    </button>
-                  </form>
-                )}
-              </div>
-              <button onClick={onClose} className="p-1.5 rounded-full bg-amber-500/40 hover:bg-amber-500/70 transition">
-                <Icon name="x" className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100">
-              <button onClick={prevMonth} className="p-1.5 rounded-full hover:bg-gray-100 text-gray-600">
-                <Icon name="chevronLeft" className="w-5 h-5" />
-              </button>
-              <span className="font-bold text-gray-800 text-sm">
-                {viewYear}년 {viewMonth}월
-              </span>
-              <button onClick={nextMonth} className="p-1.5 rounded-full hover:bg-gray-100 text-gray-600">
-                <Icon name="chevronRight" className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-7 text-center text-xs font-bold py-2 px-3 text-gray-400">
-              <span className="text-rose-400">일</span>
-              <span>월</span>
-              <span>화</span>
-              <span>수</span>
-              <span>목</span>
-              <span>금</span>
-              <span className="text-blue-400">토</span>
-            </div>
-
-            <div className="grid grid-cols-7 gap-1 px-3 pb-4">
-              {cells.map((d, idx) => {
-                if (!d) return <div key={`empty-${idx}`} className="h-12" />;
-                const dateKey = `${viewYear}-${String(viewMonth).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-                const hasDiary = diaryDates.includes(dateKey);
-                const isSelected = dateKey === selectedDate;
-
-                return (
-                  <button
-                    key={dateKey}
-                    onClick={() => {
-                      onSelectDate(dateKey);
-                      onClose();
-                    }}
-                    className={`h-12 rounded-2xl flex flex-col items-center justify-center relative transition ${
-                      isSelected
-                        ? "bg-amber-500 text-white font-extrabold shadow-sm"
-                        : hasDiary
-                        ? "bg-amber-100/90 text-amber-900 font-bold hover:bg-amber-200"
-                        : "text-gray-700 hover:bg-gray-100"
-                    }`}
-                  >
-                    <span className="text-xs">{d}</span>
-                    {hasDiary ? <span className="text-xs leading-none mt-0.5">🐶</span> : <span className="h-3" />}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      );
+    function stripHtmlTags(str = "") {
+      return str.replace(/<[^>]*>?/gm, "").trim();
     }
 
-    // --- 선생님용 AI 그림일기 작성 모달 ---
-    function WriteDiaryModal({ date, onSave, onClose }) {
-      const samplePhotos = [
-        {
-          id: "up1",
-          label: "잔디밭 공놀이 사진",
-          url: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80",
-          styleType: "park"
-        },
-        {
-          id: "up2",
-          label: "고구마 간식 기다리는 사진",
-          url: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80",
-          styleType: "snack"
-        }
+    function parseNaverCoords(mapx, mapy) {
+      const rawX = Number(mapx);
+      const rawY = Number(mapy);
+      if (!Number.isFinite(rawX) || !Number.isFinite(rawY)) return null;
+
+      const lng = Math.abs(rawX) > 10000 ? rawX / 1e7 : rawX;
+      const lat = Math.abs(rawY) > 10000 ? rawY / 1e7 : rawY;
+
+      if (lat < 32 || lat > 44 || lng < 123 || lng > 133) return null;
+      return { lat, lng };
+    }
+
+    async function fetchNaverLocalFacilities({ query, display = 10, proxyUrl = "/api/naver/local" }) {
+      const cleanProxy = (proxyUrl || "/api/naver/local").trim().replace(/\/+$/, "");
+      const url = `${cleanProxy}?query=${encodeURIComponent(query)}&display=${display}&sort=random`;
+      const res = await fetch(url);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error || data?.errorMessage || `HTTP ${res.status}`);
+      }
+      return Array.isArray(data.items) ? data.items : [];
+    }
+
+    // --- 페이지 2: 내 주변 (현재 위치 + 반경 설정 + 태그 필터 + 감성 점수순 정렬) ---
+    function NearbyPage({ userAddress, showToast }) {
+      const [radiusKm, setRadiusKm] = useState(1.0);
+      const [searchQuery, setSearchQuery] = useState("");
+      const [selectedCategory, setSelectedCategory] = useState("전체");
+      const [sortMode, setSortMode] = useState("sentiment"); // "sentiment" | "distance"
+      const [selectedPlaceId, setSelectedPlaceId] = useState("");
+      const [locationStatus, setLocationStatus] = useState("기본 기준 위치 (전남 순천시)");
+      const [regionKeyword, setRegionKeyword] = useState("순천");
+      const [currentCoords, setCurrentCoords] = useState({ lat: 34.9506, lng: 127.4872 });
+
+      const [proxyUrl, setProxyUrl] = useState("/api/naver/local");
+      const [showProxyBox, setShowProxyBox] = useState(false);
+      const [apiFacilities, setApiFacilities] = useState([]);
+      const [isLoadingApi, setIsLoadingApi] = useState(false);
+      const [apiNotice, setApiNotice] = useState("");
+
+      const [mapError, setMapError] = useState("");
+      const mapRef = useRef(null);
+      const mapInstanceRef = useRef(null);
+
+      const categoryTags = [
+        { id: "전체", label: "전체", icon: "🐾", keyword: "반려견 시설" },
+        { id: "유치원", label: "유치원", icon: "🏫", keyword: "애견 유치원" },
+        { id: "호텔", label: "호텔", icon: "🏨", keyword: "애견 호텔" },
+        { id: "반려견용품샵", label: "반려견용품샵", icon: "🦴", keyword: "반려견 용품" },
+        { id: "미용실", label: "미용실", icon: "✂️", keyword: "애견 미용" },
+        { id: "동물병원", label: "동물병원", icon: "🏥", keyword: "동물병원" },
+        { id: "출입가능시설", label: "출입가능시설", icon: "☕", keyword: "애견동반 카페" }
       ];
 
-      const [selectedPhotoIdx, setSelectedPhotoIdx] = useState(0);
-      const [isConvertingArt, setIsConvertingArt] = useState(false);
-      const [convertedDone, setConvertedDone] = useState(false);
+      const loadNaverFacilities = async (
+        catId = selectedCategory,
+        customQuery = searchQuery,
+        area = regionKeyword,
+        targetProxy = proxyUrl
+      ) => {
+        const tagObj = categoryTags.find((t) => t.id === catId) || categoryTags[0];
+        const searchTerm = customQuery.trim()
+          ? `${area} ${customQuery.trim()}`
+          : `${area} ${tagObj.keyword}`;
 
-      const [keywords, setKeywords] = useState("친구들, 산책, 간식, 신남");
-      const [isGeneratingText, setIsGeneratingText] = useState(false);
-      const [title, setTitle] = useState("신나는 유치원 하루!");
-      const [diaryText, setDiaryText] = useState("");
-      const [teacherNote, setTeacherNote] = useState("");
+        setIsLoadingApi(true);
+        try {
+          const items = await fetchNaverLocalFacilities({
+            query: searchTerm,
+            display: 10,
+            proxyUrl: targetProxy
+          });
 
-      const handleConvertIllustration = () => {
-        setIsConvertingArt(true);
-        setConvertedDone(false);
-        setTimeout(() => {
-          setIsConvertingArt(false);
-          setConvertedDone(true);
-        }, 700);
+          const mapped = items
+            .map((item, idx) => {
+              const cleanName = stripHtmlTags(item.title);
+              const coords = parseNaverCoords(item.mapx, item.mapy);
+              if (!coords) return null;
+
+              const stats = buildSentimentStats(cleanName, 4.0);
+              return {
+                id: `naver-${catId}-${idx}-${cleanName}`,
+                name: cleanName,
+                category: catId === "전체" ? (item.category || "출입가능시설") : catId,
+                address: item.roadAddress || item.address || `${area} 인근`,
+                lat: coords.lat,
+                lng: coords.lng,
+                hours: item.telephone ? `문의: ${item.telephone}` : "운영시간 문의 필요",
+                link: item.link || "",
+                tags: [
+                  catId === "전체" ? "네이버 지역검색" : catId,
+                  item.category ? item.category.split(">").pop().trim() : "공개후기 반영"
+                ],
+                ...stats
+              };
+            })
+            .filter(Boolean);
+
+          setApiFacilities(mapped);
+          setApiNotice(`API 응답 ${items.length}건 중 좌표 변환 ${mapped.length}건 ("${searchTerm}")`);
+        } catch (err) {
+          setApiFacilities([]);
+          setApiNotice(`API 안내: ${err.message} (내장 시설 데이터로 표시 중)`);
+        } finally {
+          setIsLoadingApi(false);
+        }
       };
 
-      const handleGenerateChildDiary = () => {
-        setIsGeneratingText(true);
-        setTimeout(() => {
-          const kwList = keywords.split(",").map((k) => k.trim()).filter(Boolean);
-          const k1 = kwList[0] || "친구들";
-          const k2 = kwList[1] || "공놀이";
-          const k3 = kwList[2] || "간식";
-          setDiaryText(
-            `오늘 유치원에서 ${k1}이랑 ${k2}를 햇다. 선생님이 맛잇는 ${k3}도 주셔서 기분이 엄청 조앗다. 내일도 빨리 유치원 가고십다!`
-          );
-          setIsGeneratingText(false);
-        }, 650);
-      };
-
-      const handleSubmit = (e) => {
-        e.preventDefault();
-        if (!diaryText.trim()) {
-          alert("AI 글짓기 버튼을 누르거나 일기 내용을 입력해주세요!");
+      const requestCurrentLocation = () => {
+        if (!navigator.geolocation) {
+          setLocationStatus(`기본 기준 위치 (${userAddress || "전남 순천시"})`);
           return;
         }
-        onSave({
-          date,
-          dogName: "보리 (골든리트리버)",
-          weather: "☀️ 맑음",
-          title: title || "오늘의 그림일기",
-          illustrationType: samplePhotos[selectedPhotoIdx].styleType,
-          content: diaryText,
-          teacherNote:
-            teacherNote ||
-            "오늘 하루도 친구들과 사이좋게 잘 지냈어요! 컨디션도 최고였습니다.",
-          messages: [
-            {
-              id: `m-${Date.now()}`,
-              sender: "teacher",
-              name: "이솔이 선생님",
-              text: "오늘 그림일기 등록 완료했습니다! 궁금하신 점은 편하게 남겨주세요 😊",
-              time: "방금 전"
+        setLocationStatus("현재 GPS 위치 불러오는 중...");
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const nextCoords = {
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude
+            };
+            setCurrentCoords(nextCoords);
+            setLocationStatus(`GPS 현재 위치 (${nextCoords.lat.toFixed(4)}, ${nextCoords.lng.toFixed(4)})`);
+            if (mapInstanceRef.current && window.naver && window.naver.maps) {
+              mapInstanceRef.current.setCenter(new window.naver.maps.LatLng(nextCoords.lat, nextCoords.lng));
             }
-          ],
-          photos: [
-            {
-              id: `new-${Date.now()}-1`,
-              caption: samplePhotos[selectedPhotoIdx].label,
-              url: samplePhotos[selectedPhotoIdx].url
-            },
-            {
-              id: `new-${Date.now()}-2`,
-              caption: "선생님과 함께한 오후 놀이",
-              url: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80"
-            }
-          ]
-        });
-        onClose();
+            showToast("📍 현재 위치 기준으로 반경 거리를 갱신했습니다!");
+          },
+          () => {
+            setLocationStatus(`기본 기준 위치 (${userAddress || "전남 순천시"})`);
+          },
+          { enableHighAccuracy: true, timeout: 7000 }
+        );
       };
-
-      return (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center animate-fadeIn">
-          <div className="bg-white w-full max-w-[430px] max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-            <div className="px-5 py-4 bg-amber-400 text-amber-950 flex items-center justify-between shrink-0">
-              <div>
-                <span className="text-[11px] font-bold bg-amber-950/10 px-2 py-0.5 rounded-full">
-                  👩‍🏫 선생님 전용 AI 일기 생성기
-                </span>
-                <h2 className="text-lg font-extrabold mt-0.5">{date} 그림일기 작성</h2>
-              </div>
-              <button onClick={onClose} className="p-1.5 rounded-full bg-amber-500/40">
-                <Icon name="x" className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="p-5 overflow-y-auto space-y-5 flex-1">
-              <div className="bg-amber-50/70 p-4 rounded-2xl border border-amber-200/80 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold text-amber-900">
-                    1️⃣ 원본 사진 선택 → 어린이 그림체 변환
-                  </span>
-                  <span className="text-[10px] font-semibold text-amber-700 bg-amber-200/70 px-2 py-0.5 rounded-full">
-                    Hugging Face Model
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  {samplePhotos.map((p, idx) => (
-                    <button
-                      type="button"
-                      key={p.id}
-                      onClick={() => {
-                        setSelectedPhotoIdx(idx);
-                        setConvertedDone(false);
-                      }}
-                      className={`relative rounded-xl overflow-hidden border-2 text-left transition ${
-                        selectedPhotoIdx === idx
-                          ? "border-amber-500 ring-2 ring-amber-300"
-                          : "border-transparent opacity-75"
-                      }`}
-                    >
-                      <img src={p.url} alt={p.label} className="w-full h-24 object-cover" />
-                      <div className="p-1.5 bg-white text-[11px] font-bold text-gray-700 truncate">
-                        {p.label}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleConvertIllustration}
-                  disabled={isConvertingArt}
-                  className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
-                >
-                  <Icon name="sparkles" className="w-4 h-4" />
-                  {isConvertingArt ? "크레파스 그림체로 변환 중..." : "선택한 사진 어린이 그림체로 변환하기"}
-                </button>
-
-                {convertedDone && (
-                  <div className="rounded-xl overflow-hidden border-2 border-amber-300 bg-white">
-                    <div className="h-36">
-                      <CrayonDogIllustration type={samplePhotos[selectedPhotoIdx].styleType} />
-                    </div>
-                    <p className="text-[11px] text-center py-1.5 bg-amber-100/70 text-amber-900 font-bold">
-                      ✨ 어린이 크레파스 그림체 변환 완료!
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <div className="bg-sky-50/70 p-4 rounded-2xl border border-sky-200/80 space-y-3">
-                <span className="text-xs font-extrabold text-sky-900 block">
-                  2️⃣ 키워드 입력 → 어린이 작문 AI 일기 생성
-                </span>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={keywords}
-                    onChange={(e) => setKeywords(e.target.value)}
-                    className="flex-1 px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-medium focus:outline-none"
-                    placeholder="예: 공놀이, 고구마 간식, 낮잠"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleGenerateChildDiary}
-                    disabled={isGeneratingText}
-                    className="px-3.5 py-2 rounded-xl bg-sky-500 text-white font-bold text-xs shrink-0"
-                  >
-                    {isGeneratingText ? "작성중..." : "AI 글짓기"}
-                  </button>
-                </div>
-                <input
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold"
-                />
-                <textarea
-                  rows={3}
-                  value={diaryText}
-                  onChange={(e) => setDiaryText(e.target.value)}
-                  placeholder="AI 글짓기 버튼을 누르면 귀여운 일기가 자동 생성됩니다."
-                  className="w-full p-3 rounded-xl border border-sky-200 bg-white font-handwriting text-lg leading-snug text-gray-800 focus:outline-none"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-extrabold text-gray-800 block">
-                  3️⃣ 유치원 선생님 특이사항
-                </label>
-                <textarea
-                  rows={2}
-                  value={teacherNote}
-                  onChange={(e) => setTeacherNote(e.target.value)}
-                  placeholder="보호자님께 전달할 특이사항을 적어주세요."
-                  className="w-full p-3 rounded-xl border border-gray-200 bg-gray-50 text-xs leading-relaxed focus:outline-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-md transition"
-              >
-                그림일기 등록하기
-              </button>
-            </form>
-          </div>
-        </div>
-      );
-    }
-
-    // --- [커뮤니티 하위 1] 그림일기 뷰 + 선생님/견주 채팅형 소통창 ---
-    function DiarySubView({
-      role,
-      userInfo,
-      selectedDate,
-      setSelectedDate,
-      diaries,
-      onAddDiary,
-      onSendDiaryMessage,
-      showToast
-    }) {
-      const [isCalendarOpen, setIsCalendarOpen] = useState(false);
-      const [isWriteOpen, setIsWriteOpen] = useState(false);
-      const [slideIndex, setSlideIndex] = useState(0);
-
-      const [isSelectMode, setIsSelectMode] = useState(false);
-      const [selectedItems, setSelectedItems] = useState([]);
-      const [chatInput, setChatInput] = useState("");
-
-      const touchStartX = useRef(null);
-      const touchEndX = useRef(null);
-
-      const currentDiary = diaries[selectedDate];
 
       useEffect(() => {
-        setSlideIndex(0);
-        setIsSelectMode(false);
-        setSelectedItems([]);
-      }, [selectedDate]);
+        requestCurrentLocation();
+        loadNaverFacilities("전체", "", regionKeyword, proxyUrl);
+      }, []);
 
-      const totalSlides = currentDiary ? 1 + currentDiary.photos.length : 0;
-      const allItemIds = currentDiary ? ["diary-card", ...currentDiary.photos.map((p) => p.id)] : [];
+      useEffect(() => {
+        loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl);
+      }, [selectedCategory]);
 
-      const handleTouchStart = (e) => {
-        touchStartX.current = e.targetTouches[0].clientX;
-      };
-      const handleTouchMove = (e) => {
-        touchEndX.current = e.targetTouches[0].clientX;
-      };
-      const handleTouchEnd = () => {
-        if (!touchStartX.current || !touchEndX.current) return;
-        const distance = touchStartX.current - touchEndX.current;
-        if (distance > 45 && slideIndex < totalSlides - 1) setSlideIndex((prev) => prev + 1);
-        else if (distance < -45 && slideIndex > 0) setSlideIndex((prev) => prev - 1);
-        touchStartX.current = null;
-        touchEndX.current = null;
-      };
-
-      const toggleSelectItem = (id) => {
-        setSelectedItems((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
-      };
-
-      const handleToggleSelectAll = () => {
-        setSelectedItems(selectedItems.length === allItemIds.length ? [] : [...allItemIds]);
-      };
-
-      const handleSaveToGallery = () => {
-        if (!isSelectMode) {
-          setIsSelectMode(true);
-          setSelectedItems(["diary-card"]);
+      useEffect(() => {
+        if (window.__naverMapLoadError || !window.naver || !window.naver.maps) {
+          setMapError("네이버 지도 API를 불러오지 못했습니다. 네이버 클라우드 플랫폼 Web 서비스 URL 설정을 확인해주세요.");
           return;
         }
-        if (selectedItems.length === 0) {
-          showToast("저장할 그림일기나 사진을 선택해주세요!");
-          return;
+        if (!mapRef.current) return;
+
+        try {
+          const map = new window.naver.maps.Map(mapRef.current, {
+            center: new window.naver.maps.LatLng(currentCoords.lat, currentCoords.lng),
+            zoom: 15,
+            minZoom: 7,
+            zoomControl: true,
+            zoomControlOptions: {
+              position: window.naver.maps.Position.TOP_RIGHT
+            }
+          });
+          mapInstanceRef.current = map;
+
+          window.setTimeout(() => {
+            if (map && mapRef.current) {
+              window.naver.maps.Event.trigger(map, "resize");
+            }
+          }, 100);
+        } catch (error) {
+          console.error("네이버 지도 생성 오류:", error);
+          setMapError("지도를 표시하지 못했습니다.");
         }
-        showToast(`📱 선택한 ${selectedItems.length}개 항목이 휴대폰 갤러리에 저장되었습니다!`);
-        setIsSelectMode(false);
-        setSelectedItems([]);
-      };
-
-      const handleChatSubmit = (e) => {
-        e.preventDefault();
-        if (!chatInput.trim() || !currentDiary) return;
-        onSendDiaryMessage(selectedDate, {
-          id: `msg-${Date.now()}`,
-          sender: role,
-          name: userInfo.name,
-          text: chatInput.trim(),
-          time: "방금 전"
-        });
-        setChatInput("");
-        showToast("💬 소통창에 메시지가 등록되었습니다!");
-      };
-
-      const formattedTopDate = selectedDate.replaceAll("-", ".");
-
-      return (
-        <div className="space-y-4">
-          <div className="px-4 py-2.5 bg-amber-50/70 border-b border-amber-100 flex items-center justify-between">
-            <button
-              onClick={() => setIsCalendarOpen(true)}
-              className="flex items-center gap-1.5 bg-white hover:bg-amber-100/70 text-amber-950 px-3 py-1.5 rounded-xl font-extrabold text-xs border border-amber-200 transition shadow-2xs"
-            >
-              <Icon name="calendar" className="w-3.5 h-3.5 text-amber-700" />
-              <span>{formattedTopDate}</span>
-              <Icon name="chevronDown" className="w-3.5 h-3.5 text-amber-700" />
-            </button>
-
-            <div className="flex items-center gap-1.5">
-              {currentDiary && isSelectMode && (
-                <>
-                  <button
-                    onClick={handleToggleSelectAll}
-                    className="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-[11px] font-bold"
-                  >
-                    {selectedItems.length === allItemIds.length ? "전체 해제" : "모두 선택"}
-                  </button>
-                  <button
-                    onClick={() => {
-                      setIsSelectMode(false);
-                      setSelectedItems([]);
-                    }}
-                    className="px-2.5 py-1.5 rounded-xl bg-gray-100 text-gray-600 text-[11px] font-bold"
-                  >
-                    취소
-                  </button>
-                </>
-              )}
-
-              {currentDiary && (
-                <button
-                  onClick={handleSaveToGallery}
-                  className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition shadow-2xs ${
-                    isSelectMode ? "bg-emerald-500 text-white" : "bg-amber-500 text-white"
-                  }`}
-                >
-                  <Icon name="download" className="w-3.5 h-3.5" />
-                  <span>{isSelectMode ? `저장 (${selectedItems.length})` : "갤러리 저장"}</span>
-                </button>
-              )}
-
-              {role === "teacher" && (
-                <button
-                  onClick={() => setIsWriteOpen(true)}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-900 text-white text-[11px] font-extrabold"
-                >
-                  <Icon name="plus" className="w-3.5 h-3.5" />
-                  <span>일기쓰기</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          {isSelectMode && currentDiary && (
-            <div className="mx-4 px-3.5 py-2 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between text-xs text-emerald-800 animate-fadeIn">
-              <span>왼쪽 상단 체크박스를 눌러 저장할 항목을 고르세요!</span>
-              <span className="font-extrabold">
-                {selectedItems.length}/{allItemIds.length}개
-              </span>
-            </div>
-          )}
-
-          {!currentDiary ? (
-            <div className="px-5 py-14 text-center space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-3xl">
-                🐾
-              </div>
-              <div>
-                <h3 className="font-extrabold text-gray-800 text-sm">이 날은 아직 그림일기가 없어요</h3>
-                <p className="text-xs text-gray-500 mt-1">날짜를 눌러 🐶 표시가 있는 날을 확인해보세요!</p>
-              </div>
-              {role === "teacher" && (
-                <button
-                  onClick={() => setIsWriteOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 text-white font-bold text-xs shadow-sm"
-                >
-                  <Icon name="sparkles" className="w-4 h-4" />
-                  <span>AI 그림일기 작성하기</span>
-                </button>
-              )}
-            </div>
-          ) : (
-            <div className="px-4 space-y-4">
-              <div className="flex items-center justify-between px-1">
-                <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-full bg-amber-200 flex items-center justify-center text-sm">
-                    🐕
-                  </span>
-                  <div>
-                    <p className="text-xs font-extrabold text-gray-800">{currentDiary.dogName}</p>
-                    <p className="text-[11px] text-gray-500">날씨: {currentDiary.weather}</p>
-                  </div>
-                </div>
-                <span className="text-[11px] font-semibold text-amber-700 bg-amber-100/80 px-2.5 py-1 rounded-full">
-                  👈 스와이프 사진 ({slideIndex + 1}/{totalSlides})
-                </span>
-              </div>
-
-              <div
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleTouchEnd}
-                className="relative overflow-hidden rounded-3xl shadow-md border-2 border-amber-200/80 bg-white select-none"
-              >
-                {slideIndex > 0 && (
-                  <button
-                    onClick={() => setSlideIndex((prev) => prev - 1)}
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/85 shadow-md flex items-center justify-center text-gray-700"
-                  >
-                    <Icon name="chevronLeft" className="w-5 h-5" />
-                  </button>
-                )}
-                {slideIndex < totalSlides - 1 && (
-                  <button
-                    onClick={() => setSlideIndex((prev) => prev + 1)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/85 shadow-md flex items-center justify-center text-gray-700"
-                  >
-                    <Icon name="chevronRight" className="w-5 h-5" />
-                  </button>
-                )}
-
-                {slideIndex === 0 && (
-                  <div className="relative bg-[#FFFDF7] p-4 space-y-3 animate-fadeIn">
-                    {isSelectMode && (
-                      <button
-                        onClick={() => toggleSelectItem("diary-card")}
-                        className={`absolute top-3 left-3 z-30 w-7 h-7 rounded-lg border-2 flex items-center justify-center shadow-md ${
-                          selectedItems.includes("diary-card")
-                            ? "bg-emerald-500 border-emerald-500 text-white"
-                            : "bg-white/95 border-gray-300 text-transparent"
-                        }`}
-                      >
-                        <Icon name="check" className="w-4 h-4" />
-                      </button>
-                    )}
-
-                    <div className="flex items-center justify-between border-b-2 border-amber-300/80 pb-2 text-xs font-bold text-amber-900">
-                      <span>📅 {formattedTopDate}</span>
-                      <span>제목: {currentDiary.title}</span>
-                    </div>
-
-                    <div className="w-full h-52 rounded-2xl overflow-hidden border-2 border-amber-300/70">
-                      <CrayonDogIllustration type={currentDiary.illustrationType} />
-                    </div>
-
-                    <div className="bg-white rounded-2xl p-3.5 border border-amber-200/80">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
-                          🐶 보리의 그림일기
-                        </span>
-                        <span className="text-[10px] text-gray-400">AI 어린이 작문</span>
-                      </div>
-                      <p className="font-handwriting text-[21px] leading-[1.42] text-gray-800">
-                        {currentDiary.content}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {slideIndex > 0 && (() => {
-                  const photo = currentDiary.photos[slideIndex - 1];
-                  const isChecked = selectedItems.includes(photo.id);
-                  return (
-                    <div className="relative bg-black animate-fadeIn">
-                      {isSelectMode && (
-                        <button
-                          onClick={() => toggleSelectItem(photo.id)}
-                          className={`absolute top-3 left-3 z-30 w-7 h-7 rounded-lg border-2 flex items-center justify-center shadow-md ${
-                            isChecked
-                              ? "bg-emerald-500 border-emerald-500 text-white"
-                              : "bg-white/95 border-gray-300 text-transparent"
-                          }`}
-                        >
-                          <Icon name="check" className="w-4 h-4" />
-                        </button>
-                      )}
-                      <div className="absolute top-3 right-3 z-20 bg-black/55 text-white text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
-                        <Icon name="camera" className="w-3 h-3" />
-                        <span>사진 {slideIndex}/{currentDiary.photos.length}</span>
-                      </div>
-                      <img src={photo.url} alt={photo.caption} className="w-full h-[350px] object-cover" />
-                      <div className="bg-white px-4 py-3 flex items-center justify-between">
-                        <p className="text-xs font-bold text-gray-800">{photo.caption}</p>
-                        <span className="text-[11px] text-gray-400">{formattedTopDate}</span>
-                      </div>
-                    </div>
-                  );
-                })()}
-              </div>
-
-              <div className="flex gap-2 overflow-x-auto no-scrollbar">
-                <button
-                  onClick={() => setSlideIndex(0)}
-                  className={`shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 transition ${
-                    slideIndex === 0 ? "border-amber-500 scale-105" : "border-amber-200 opacity-75"
-                  }`}
-                >
-                  <div className="w-full h-full bg-amber-50 flex flex-col items-center justify-center text-[10px] font-extrabold text-amber-900">
-                    <span className="text-sm">🎨</span>
-                    <span>그림일기</span>
-                  </div>
-                </button>
-                {currentDiary.photos.map((photo, idx) => (
-                  <button
-                    key={photo.id}
-                    onClick={() => setSlideIndex(idx + 1)}
-                    className={`shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 transition ${
-                      slideIndex === idx + 1 ? "border-amber-500 scale-105" : "border-transparent opacity-75"
-                    }`}
-                  >
-                    <img src={photo.url} alt="" className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
-
-              <div className="bg-white rounded-3xl p-4 border border-amber-200/80 shadow-2xs space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-amber-900 font-extrabold text-xs">
-                    <Icon name="note" className="w-4 h-4 text-amber-600" />
-                    <span>유치원 선생님 특이사항</span>
-                  </div>
-                  <span className="text-[11px] font-semibold text-gray-400">담당: 이솔이 선생님</span>
-                </div>
-                <p className="text-xs leading-relaxed text-gray-700 bg-amber-50/70 p-3 rounded-2xl">
-                  {currentDiary.teacherNote}
-                </p>
-              </div>
-
-              <div className="bg-white rounded-3xl border border-amber-200/90 shadow-xs overflow-hidden">
-                <div className="px-4 py-3 bg-gradient-to-r from-amber-100/90 to-orange-50 border-b border-amber-200/60 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <Icon name="chat" className="w-4 h-4 text-amber-700" />
-                    <span className="text-xs font-extrabold text-amber-950">선생님 · 보호자 알림장 소통창</span>
-                  </div>
-                  <span className="text-[10px] font-semibold text-amber-800 bg-white/80 px-2 py-0.5 rounded-full">
-                    대화형 게시판
-                  </span>
-                </div>
-
-                <div className="p-4 bg-[#F4F6F8] space-y-3 max-h-[280px] overflow-y-auto">
-                  {(currentDiary.messages || []).length === 0 ? (
-                    <p className="text-center text-xs text-gray-400 py-4">
-                      오늘 아이에 대해 궁금한 점이나 전달사항을 남겨보세요!
-                    </p>
-                  ) : (
-                    currentDiary.messages.map((msg) => {
-                      const isMine = msg.sender === role;
-                      const isTeacherMsg = msg.sender === "teacher";
-                      return (
-                        <div
-                          key={msg.id}
-                          className={`flex flex-col ${isMine ? "items-end" : "items-start"} animate-fadeIn`}
-                        >
-                          <div className="flex items-center gap-1 mb-1 px-1">
-                            <span className="text-[10px] font-bold text-gray-500">
-                              {isTeacherMsg ? `👩‍🏫 ${msg.name}` : `🐶 ${msg.name}`}
-                            </span>
-                          </div>
-                          <div className={`flex items-end gap-1.5 max-w-[84%] ${isMine ? "flex-row-reverse" : "flex-row"}`}>
-                            <div
-                              className={`px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed shadow-2xs ${
-                                isMine
-                                  ? "bg-amber-400 text-amber-950 font-medium rounded-tr-xs"
-                                  : "bg-white text-gray-800 border border-gray-200/70 rounded-tl-xs"
-                              }`}
-                            >
-                              {msg.text}
-                            </div>
-                            <span className="text-[9px] text-gray-400 shrink-0 pb-0.5">{msg.time}</span>
-                          </div>
-                        </div>
-                      );
-                    })
-                  )}
-                </div>
-
-                <form onSubmit={handleChatSubmit} className="p-2.5 bg-white border-t border-gray-100 flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={chatInput}
-                    onChange={(e) => setChatInput(e.target.value)}
-                    placeholder={
-                      role === "teacher"
-                        ? "보호자님께 전달할 메시지를 입력하세요..."
-                        : "선생님께 궁금한 점이나 전달사항을 남겨주세요..."
-                    }
-                    className="flex-1 px-3.5 py-2 rounded-full bg-gray-100 text-xs focus:outline-none focus:bg-amber-50/70 focus:ring-1 focus:ring-amber-300"
-                  />
-                  <button
-                    type="submit"
-                    className="w-9 h-9 rounded-full bg-amber-500 hover:bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-xs transition"
-                  >
-                    <Icon name="send" className="w-4 h-4" />
-                  </button>
-                </form>
-              </div>
-            </div>
-          )}
-
-          {isCalendarOpen && (
-            <CalendarModal
-              selectedDate={selectedDate}
-              diaryDates={Object.keys(diaries)}
-              onSelectDate={(d) => setSelectedDate(d)}
-              onClose={() => setIsCalendarOpen(false)}
-            />
-          )}
-
-          {isWriteOpen && (
-            <WriteDiaryModal
-              date={selectedDate}
-              onSave={(newDiary) => {
-                onAddDiary(newDiary);
-                showToast("✨ 새로운 AI 그림일기가 등록되었습니다!");
-              }}
-              onClose={() => setIsWriteOpen(false)}
-            />
-          )}
-        </div>
-      );
-    }
-
-    // --- [커뮤니티 하위 2] 육아 QnA 게시판 ---
-    function QnaSubView({ userInfo, qnaList, onAddQna, onAddAnswer, showToast }) {
-      const [selectedTag, setSelectedTag] = useState("전체");
-      const [selectedPostId, setSelectedPostId] = useState(null);
-      const [answerText, setAnswerText] = useState("");
-      const [isWriting, setIsWriting] = useState(false);
-
-      const [newTag, setNewTag] = useState("건강/증상");
-      const [newTitle, setNewTitle] = useState("");
-      const [newContent, setNewContent] = useState("");
-
-      const tags = ["전체", "건강/증상", "식사/영양", "행동/훈련"];
-      const filtered = selectedTag === "전체" ? qnaList : qnaList.filter((q) => q.tag === selectedTag);
-      const activePost = qnaList.find((q) => q.id === selectedPostId);
-
-      const handleCreatePost = (e) => {
-        e.preventDefault();
-        if (!newTitle.trim() || !newContent.trim()) return;
-        onAddQna({
-          id: `q-${Date.now()}`,
-          tag: newTag,
-          title: newTitle,
-          author: userInfo.name,
-          time: "방금 전",
-          views: 1,
-          content: newContent,
-          answers: []
-        });
-        setNewTitle("");
-        setNewContent("");
-        setIsWriting(false);
-        showToast("🩺 육아 QnA 질문이 등록되었습니다!");
-      };
-
-      const handleAnswerSubmit = (e) => {
-        e.preventDefault();
-        if (!answerText.trim() || !activePost) return;
-        onAddAnswer(activePost.id, {
-          id: `ans-${Date.now()}`,
-          author: userInfo.name,
-          text: answerText.trim(),
-          time: "방금 전"
-        });
-        setAnswerText("");
-        showToast("💡 답변이 등록되었습니다!");
-      };
-
-      return (
-        <div className="p-4 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-              {tags.map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setSelectedTag(t)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition ${
-                    selectedTag === t
-                      ? "bg-amber-500 text-white shadow-2xs"
-                      : "bg-white text-gray-600 border border-amber-100"
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-            <button
-              onClick={() => setIsWriting(true)}
-              className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-900 text-white text-xs font-extrabold shadow-xs"
-            >
-              <Icon name="plus" className="w-3.5 h-3.5" />
-              <span>질문하기</span>
-            </button>
-          </div>
-
-          <div className="bg-rose-50/80 border border-rose-200/70 rounded-2xl px-3.5 py-2.5 text-[11px] text-rose-900 flex items-center gap-2">
-            <span className="text-base">🩺</span>
-            <span>아이가 갑자기 아프거나 이상 행동을 보일 때 선배 견주님들과 경험을 나눠보세요!</span>
-          </div>
-
-          <div className="space-y-2.5">
-            {filtered.map((q) => (
-              <div
-                key={q.id}
-                onClick={() => setSelectedPostId(q.id)}
-                className="bg-white p-4 rounded-2xl border border-amber-100 shadow-2xs hover:border-amber-300 transition cursor-pointer space-y-2"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">
-                    Q. {q.tag}
-                  </span>
-                  <span className="text-[11px] text-gray-400">{q.time}</span>
-                </div>
-                <h3 className="text-sm font-extrabold text-gray-900 leading-snug">{q.title}</h3>
-                <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">{q.content}</p>
-                <div className="pt-1 flex items-center justify-between text-[11px] text-gray-400">
-                  <span>{q.author}</span>
-                  <span className="font-extrabold text-amber-600">
-                    💬 답변 {q.answers.length}개
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {activePost && (
-            <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center animate-fadeIn">
-              <div className="bg-white w-full max-w-[430px] max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-                <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-                  <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">
-                    {activePost.tag}
-                  </span>
-                  <button onClick={() => setSelectedPostId(null)} className="p-1 rounded-full hover:bg-gray-100">
-                    <Icon name="x" className="w-5 h-5 text-gray-500" />
-                  </button>
-                </div>
-
-                <div className="p-5 overflow-y-auto space-y-4 flex-1">
-                  <div>
-                    <h3 className="text-base font-extrabold text-gray-900 leading-snug">{activePost.title}</h3>
-                    <p className="text-[11px] text-gray-400 mt-1">
-                      {activePost.author} · {activePost.time}
-                    </p>
-                  </div>
-
-                  <div className="bg-amber-50/60 p-4 rounded-2xl text-xs text-gray-800 leading-relaxed">
-                    {activePost.content}
-                  </div>
-
-                  <div className="space-y-2.5 pt-2">
-                    <h4 className="text-xs font-extrabold text-gray-800">
-                      견주님들의 답변 ({activePost.answers.length})
-                    </h4>
-                    {activePost.answers.length === 0 ? (
-                      <p className="text-xs text-gray-400 bg-gray-50 p-4 rounded-2xl text-center">
-                        아직 답변이 없어요. 첫 번째 따뜻한 조언을 남겨주세요!
-                      </p>
-                    ) : (
-                      activePost.answers.map((ans) => (
-                        <div key={ans.id} className="bg-gray-50 p-3.5 rounded-2xl space-y-1 border border-gray-100">
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-extrabold text-amber-900">🐾 {ans.author}</span>
-                            <span className="text-gray-400">{ans.time}</span>
-                          </div>
-                          <p className="text-xs text-gray-700 leading-relaxed">{ans.text}</p>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </div>
-
-                <form onSubmit={handleAnswerSubmit} className="p-3 bg-white border-t border-gray-100 flex gap-2">
-                  <input
-                    type="text"
-                    value={answerText}
-                    onChange={(e) => setAnswerText(e.target.value)}
-                    placeholder="비슷한 경험이나 조언을 남겨주세요..."
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-100 text-xs focus:outline-none focus:bg-amber-50"
-                  />
-                  <button
-                    type="submit"
-                    className="px-4 py-2.5 rounded-xl bg-amber-500 text-white font-extrabold text-xs shrink-0"
-                  >
-                    답변등록
-                  </button>
-                </form>
-              </div>
-            </div>
-          )}
-
-          {isWriting && (
-            <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center animate-fadeIn">
-              <div className="bg-white w-full max-w-[430px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-extrabold text-base text-gray-900">🩺 육아 QnA 질문 올리기</h3>
-                  <button onClick={() => setIsWriting(false)}>
-                    <Icon name="x" className="w-5 h-5 text-gray-500" />
-                  </button>
-                </div>
-                <form onSubmit={handleCreatePost} className="space-y-3">
-                  <div className="flex gap-2">
-                    {["건강/증상", "식사/영양", "행동/훈련"].map((t) => (
-                      <button
-                        type="button"
-                        key={t}
-                        onClick={() => setNewTag(t)}
-                        className={`flex-1 py-2 rounded-xl text-xs font-extrabold border ${
-                          newTag === t
-                            ? "bg-amber-500 text-white border-amber-500"
-                            : "bg-gray-50 text-gray-600 border-gray-200"
-                        }`}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                  </div>
-                  <input
-                    type="text"
-                    placeholder="증상이나 궁금한 점을 한 줄로 요약해주세요"
-                    value={newTitle}
-                    onChange={(e) => setNewTitle(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold focus:outline-none"
-                  />
-                  <textarea
-                    rows={4}
-                    placeholder="아이의 나이, 견종, 증상 시작 시점 등을 자세히 적어주시면 더 정확한 도움을 받을 수 있어요."
-                    value={newContent}
-                    onChange={(e) => setNewContent(e.target.value)}
-                    className="w-full p-3.5 rounded-xl border border-gray-200 text-xs leading-relaxed focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="w-full py-3 rounded-xl bg-amber-500 text-white font-extrabold text-xs shadow-md"
-                  >
-                    질문 등록하기
-                  </button>
-                </form>
-              </div>
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    // --- [커뮤니티 하위 3] 육아템 공유/추천/가격문의 게시판 ---
-    function ItemsSubView({ userInfo, itemsList, onAddItem, onAddItemComment, showToast }) {
-      const [selectedCat, setSelectedCat] = useState("전체");
-      const [selectedItemId, setSelectedItemId] = useState(null);
-      const [commentText, setCommentText] = useState("");
-      const [isWriting, setIsWriting] = useState(false);
-
-      const [cat, setCat] = useState("사료/간식");
-      const [title, setTitle] = useState("");
-      const [itemName, setItemName] = useState("");
-      const [price, setPrice] = useState("");
-      const [content, setContent] = useState("");
-
-      const categories = ["전체", "사료/간식", "의류/하네스", "장난감/용품"];
-      const filtered = selectedCat === "전체" ? itemsList : itemsList.filter((i) => i.category === selectedCat);
-      const activeItem = itemsList.find((i) => i.id === selectedItemId);
-
-      const handleCreateItem = (e) => {
-        e.preventDefault();
-        if (!title.trim() || !content.trim()) return;
-        onAddItem({
-          id: `item-${Date.now()}`,
-          category: cat,
-          title,
-          itemName: itemName || "추천 반려견 용품",
-          price: price || "가격 문의",
-          author: userInfo.name,
-          time: "방금 전",
-          likes: 1,
-          content,
-          comments: []
-        });
-        setTitle("");
-        setItemName("");
-        setPrice("");
-        setContent("");
-        setIsWriting(false);
-        showToast("🛍️ 육아템 게시글이 등록되었습니다!");
-      };
-
-      const handleCommentSubmit = (e) => {
-        e.preventDefault();
-        if (!commentText.trim() || !activeItem) return;
-        onAddItemComment(activeItem.id, {
-          id: `ic-${Date.now()}`,
-          author: userInfo.name,
-          text: commentText.trim(),
-          time: "방금 전"
-        });
-        setCommentText("");
-        showToast("💬 댓글이 등록되었습니다!");
-      };
-
-      return (
-        <div className="p-4 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-              {categories.map((c) => (
-                <button
-                  key={c}
-                  onClick={() => setSelectedCat(c)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition ${
-                    selectedCat === c
-                      ? "bg-amber-500 text-white shadow-2xs"
-                      : "bg-white text-gray-600 border border-amber-100"
-                  }`}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
-            <button
-              onClick={() => setIsWriting(true)}
-              className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-900 text-white text-xs font-extrabold shadow-xs"
-            >
-              <Icon name="plus" className="w-3.5 h-3.5" />
-              <span>추천/문의</span>
-            </button>
-          </div>
-
-          <div className="space-y-3">
-            {filtered.map((item) => (
-              <div
-                key={item.id}
-                onClick={() => setSelectedItemId(item.id)}
-                className="bg-white p-4 rounded-2xl border border-amber-100 shadow-2xs hover:border-amber-300 transition cursor-pointer space-y-2.5"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
-                    🛍️ {item.category}
-                  </span>
-                  <span className="text-[11px] text-gray-400">{item.time}</span>
-                </div>
-
-                <h3 className="text-sm font-extrabold text-gray-900 leading-snug">{item.title}</h3>
-
-                <div className="bg-amber-50/80 border border-amber-200/60 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-                  <span className="font-bold text-gray-800 truncate pr-2">📦 {item.itemName}</span>
-                  <span className="font-extrabold text-amber-700 shrink-0">{item.price}</span>
-                </div>
-
-                <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">{item.content}</p>
-
-                <div className="pt-1 flex items-center justify-between text-[11px] text-gray-400">
-                  <span>{item.author}</span>
-                  <div className="flex items-center gap-2.5 font-bold">
-                    <span className="text-rose-500">❤️ {item.likes}</span>
-                    <span className="text-gray-600">💬 {item.comments.length}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {activeItem && (
-            <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center animate-fadeIn">
-              <div className="bg-white w-full max-w-[430px] max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-                <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-                  <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
-                    {activeItem.category}
-                  </span>
-                  <button onClick={() => setSelectedItemId(null)} className="p-1 rounded-full hover:bg-gray-100">
-                    <Icon name="x" className="w-5 h-5 text-gray-500" />
-                  </button>
-                </div>
-
-                <div className="p-5 overflow-y-auto space-y-4 flex-1">
-                  <div>
-                    <h3 className="text-base font-extrabold text-gray-900 leading-snug">{activeItem.title}</h3>
-                    <p className="text-[11px] text-gray-400 mt-1">
-                      {activeItem.author} · {activeItem.time}
-                    </p>
-                  </div>
-
-                  <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-1">
-                    <div className="text-[11px] text-amber-800 font-bold">제품 정보 / 가격</div>
-                    <div className="text-xs font-extrabold text-gray-900">{activeItem.itemName}</div>
-                    <div className="text-sm font-black text-amber-700">{activeItem.price}</div>
-                  </div>
-
-                  <p className="text-xs text-gray-700 leading-relaxed whitespace-pre-line">{activeItem.content}</p>
-
-                  <div className="space-y-2 pt-2 border-t border-gray-100">
-                    <h4 className="text-xs font-extrabold text-gray-800">
-                      댓글 ({activeItem.comments.length})
-                    </h4>
-                    {activeItem.comments.map((c) => (
-                      <div key={c.id} className="bg-gray-50 p-3 rounded-2xl space-y-1">
-                        <div className="flex justify-between text-[11px]">
-                          <span className="font-extrabold text-gray-800">{c.author}</span>
-                          <span className="text-gray-400">{c.time}</span>
-                        </div>
-                        <p className="text-xs text-gray-700">{c.text}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <form onSubmit={handleCommentSubmit} className="p-3 bg-white border-t border-gray-100 flex gap-2">
-                  <input
-                    type="text"
-                    value={commentText}
-                    onChange={(e) => setCommentText(e.target.value)}
-                    placeholder="구매처, 최저가 정보나 후기를 댓글로 공유해보세요..."
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-100 text-xs focus:outline-none focus:bg-amber-50"
-                  />
-                  <button
-                    type="submit"
-                    className="px-4 py-2.5 rounded-xl bg-amber-500 text-white font-extrabold text-xs shrink-0"
-                  >
-                    등록
-                  </button>
-                </form>
-              </div>
-            </div>
-          )}
-
-          {isWriting && (
-            <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center animate-fadeIn">
-              <div className="bg-white w-full max-w-[430px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-3.5">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-extrabold text-base text-gray-900">🛍️ 육아템 추천 / 가격 문의</h3>
-                  <button onClick={() => setIsWriting(false)}>
-                    <Icon name="x" className="w-5 h-5 text-gray-500" />
-                  </button>
-                </div>
-                <form onSubmit={handleCreateItem} className="space-y-3">
-                  <div className="flex gap-1.5">
-                    {["사료/간식", "의류/하네스", "장난감/용품"].map((c) => (
-                      <button
-                        type="button"
-                        key={c}
-                        onClick={() => setCat(c)}
-                        className={`flex-1 py-2 rounded-xl text-xs font-extrabold border ${
-                          cat === c
-                            ? "bg-amber-500 text-white border-amber-500"
-                            : "bg-gray-50 text-gray-600 border-gray-200"
-                        }`}
-                      >
-                        {c}
-                      </button>
-                    ))}
-                  </div>
-                  <input
-                    type="text"
-                    placeholder="게시글 제목 (예: 눈물 사료 추천 / 대형견 옷 가격 문의)"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold focus:outline-none"
-                  />
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      placeholder="제품/브랜드명"
-                      value={itemName}
-                      onChange={(e) => setItemName(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none"
-                    />
-                    <input
-                      type="text"
-                      placeholder="가격 또는 희망가격대"
-                      value={price}
-                      onChange={(e) => setPrice(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none"
-                    />
-                  </div>
-                  <textarea
-                    rows={3}
-                    placeholder="추천 이유나 궁금한 점을 자유롭게 적어주세요."
-                    value={content}
-                    onChange={(e) => setContent(e.target.value)}
-                    className="w-full p-3.5 rounded-xl border border-gray-200 text-xs leading-relaxed focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="w-full py-3 rounded-xl bg-amber-500 text-white font-extrabold text-xs shadow-md"
-                  >
-                    등록하기
-                  </button>
-                </form>
-              </div>
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    // --- 페이지 1 (개편): 커뮤니티 페이지 ---
-    function CommunityPage({
-      role,
-      userInfo,
-      selectedDate,
-      setSelectedDate,
-      diaries,
-      onAddDiary,
-      onSendDiaryMessage,
-      qnaList,
-      onAddQna,
-      onAddAnswer,
-      itemsList,
-      onAddItem,
-      onAddItemComment,
-      showToast
-    }) {
-      const [subMenu, setSubMenu] = useState("diary");
-
-      return (
-        <div className="pb-24">
-          <div className="px-4 py-2.5 bg-[#FFFDF9] border-b border-amber-100 sticky top-[56px] z-20">
-            <div className="grid grid-cols-3 bg-amber-100/80 p-1 rounded-2xl">
-              <button
-                onClick={() => setSubMenu("diary")}
-                className={`py-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1 ${
-                  subMenu === "diary"
-                    ? "bg-white text-amber-950 shadow-xs"
-                    : "text-amber-800/75 hover:text-amber-950"
-                }`}
-              >
-                <span>🎨</span>
-                <span>그림일기</span>
-              </button>
-              <button
-                onClick={() => setSubMenu("qna")}
-                className={`py-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1 ${
-                  subMenu === "qna"
-                    ? "bg-white text-amber-950 shadow-xs"
-                    : "text-amber-800/75 hover:text-amber-950"
-                }`}
-              >
-                <span>🩺</span>
-                <span>육아 QnA</span>
-              </button>
-              <button
-                onClick={() => setSubMenu("items")}
-                className={`py-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1 ${
-                  subMenu === "items"
-                    ? "bg-white text-amber-950 shadow-xs"
-                    : "text-amber-800/75 hover:text-amber-950"
-                }`}
-              >
-                <span>🛍️</span>
-                <span>육아템</span>
-              </button>
-            </div>
-          </div>
-
-          {subMenu === "diary" && (
-            <DiarySubView
-              role={role}
-              userInfo={userInfo}
-              selectedDate={selectedDate}
-              setSelectedDate={setSelectedDate}
-              diaries={diaries}
-              onAddDiary={onAddDiary}
-              onSendDiaryMessage={onSendDiaryMessage}
-              showToast={showToast}
-            />
-          )}
-
-          {subMenu === "qna" && (
-            <QnaSubView
-              userInfo={userInfo}
-              qnaList={qnaList}
-              onAddQna={onAddQna}
-              onAddAnswer={onAddAnswer}
-              showToast={showToast}
-            />
-          )}
-
-          {subMenu === "items" && (
-            <ItemsSubView
-              userInfo={userInfo}
-              itemsList={itemsList}
-              onAddItem={onAddItem}
-              onAddItemComment={onAddItemComment}
-              showToast={showToast}
-            />
-          )}
-        </div>
-      );
-    }
-
-    // --- 페이지 2: 내 주변 (감성분석 리뷰 평균 점수 순 기본 정렬) ---
-    function NearbyPage({ userAddress, showToast }) {
-      const [proxyUrl, setProxyUrl] = useState("/api/naver/local");
-
-      // HTML 태그 제거 유틸
-function stripHtmlTags(str = "") {
-  return str.replace(/<[^>]*>?/gm, "").trim();
-}
-
-// 네이버 지역 검색 API의 mapx, mapy를 위도(lat), 경도(lng)로 변환
-function parseNaverCoords(mapx, mapy) {
-  const rawX = Number(mapx);
-  const rawY = Number(mapy);
-  if (!Number.isFinite(rawX) || !Number.isFinite(rawY)) return null;
-
-  // 1e7 스케일(예: 1274872000, 349506000) 또는 이미 소수점 위/경도인 경우 처리
-  const lng = Math.abs(rawX) > 10000 ? rawX / 1e7 : rawX;
-  const lat = Math.abs(rawY) > 10000 ? rawY / 1e7 : rawY;
-
-  if (lat < 32 || lat > 44 || lng < 123 || lng > 133) return null;
-  return { lat, lng };
-}
-
-// 네이버 지역 검색 API 호출 함수 (백엔드/프록시 /api/naver/local 경유 권장)
-async function fetchNaverLocalFacilities({ query, display = 10, proxyUrl = "/api/naver/local" }) {
-  const url = `${proxyUrl}?query=${encodeURIComponent(query)}&display=${display}&sort=random`;
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`네이버 지역 검색 요청 실패 (${res.status})`);
-  }
-  const data = await res.json();
-  return Array.isArray(data.items) ? data.items : [];
-}
-
-function NearbyPage({ userAddress, showToast }) {
-  function stripHtmlTags(str = "") {
-  return str.replace(/<[^>]*>?/gm, "").trim();
-}
-
-function parseNaverCoords(mapx, mapy) {
-  const rawX = Number(mapx);
-  const rawY = Number(mapy);
-  if (!Number.isFinite(rawX) || !Number.isFinite(rawY)) return null;
-
-  const lng = Math.abs(rawX) > 10000 ? rawX / 1e7 : rawX;
-  const lat = Math.abs(rawY) > 10000 ? rawY / 1e7 : rawY;
-
-  if (lat < 32 || lat > 44 || lng < 123 || lng > 133) return null;
-  return { lat, lng };
-}
-
-async function fetchNaverLocalFacilities({ query, display = 10, proxyUrl }) {
-  const cleanProxy = (proxyUrl || "").trim().replace(/\/+$/, "");
-  if (!cleanProxy) {
-    throw new Error("프록시 URL이 비어 있습니다.");
-  }
-  const url = `${cleanProxy}?query=${encodeURIComponent(query)}&display=${display}&sort=random`;
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`지역 검색 요청 실패 (${res.status})`);
-  }
-  const data = await res.json();
-  return Array.isArray(data.items) ? data.items : [];
-}
-
-function NearbyPage({ userAddress, showToast }) {
-  const RADIUS_KM = 1.0;
-
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("전체");
-  const [sortMode, setSortMode] = useState("sentiment"); // "sentiment" | "distance"
-  const [selectedPlaceId, setSelectedPlaceId] = useState("");
-  const [locationStatus, setLocationStatus] = useState("현재 위치 확인 중...");
-  const [regionKeyword, setRegionKeyword] = useState("순천");
-  const [currentCoords, setCurrentCoords] = useState({ lat: 34.9506, lng: 127.4872 });
-
-  // 단독 index.html 테스트용 프록시 URL 설정
-  const [proxyUrl, setProxyUrl] = useState("http://localhost:3000/api/naver/local");
-  const [showProxyBox, setShowProxyBox] = useState(false);
-  const [apiFacilities, setApiFacilities] = useState([]);
-  const [isLoadingApi, setIsLoadingApi] = useState(false);
-  const [apiNotice, setApiNotice] = useState("단독 테스트 모드: 내장 데이터 기준 동작 중 (프록시 연결 시 API 결과 반영)");
-
-  const [mapError, setMapError] = useState("");
-  const mapRef = useRef(null);
-  const mapInstanceRef = useRef(null);
-
-  const categoryTags = [
-    { id: "전체", label: "전체", icon: "🐾", keyword: "반려견 시설" },
-    { id: "유치원", label: "유치원", icon: "🏫", keyword: "애견 유치원" },
-    { id: "호텔", label: "호텔", icon: "🏨", keyword: "애견 호텔" },
-    { id: "반려견용품샵", label: "반려견용품샵", icon: "🦴", keyword: "반려견 용품" },
-    { id: "미용실", label: "미용실", icon: "✂️", keyword: "애견 미용" },
-    { id: "동물병원", label: "동물병원", icon: "🏥", keyword: "동물병원" },
-    { id: "출입가능시설", label: "출입가능시설", icon: "☕", keyword: "애견동반 카페" }
-  ];
-
-  const loadNaverFacilities = async (
-    catId = selectedCategory,
-    customQuery = searchQuery,
-    area = regionKeyword,
-    targetProxy = proxyUrl
-  ) => {
-    const tagObj = categoryTags.find((t) => t.id === catId) || categoryTags[0];
-    const searchTerm = customQuery.trim()
-      ? `${area} ${customQuery.trim()}`
-      : `${area} ${tagObj.keyword}`;
-
-    setIsLoadingApi(true);
-    try {
-      const items = await fetchNaverLocalFacilities({
-        query: searchTerm,
-        display: 10,
-        proxyUrl: targetProxy
-      });
-      const mapped = items
-        .map((item, idx) => {
-          const cleanName = stripHtmlTags(item.title);
-          const coords = parseNaverCoords(item.mapx, item.mapy);
-          if (!coords) return null;
-
-          const stats = buildSentimentStats(cleanName, 4.0);
+      }, [currentCoords.lat, currentCoords.lng]);
+
+      const sourceList = apiFacilities.length > 0 ? apiFacilities : ALL_FACILITIES;
+
+      const nearbyFacilities = sourceList
+        .map((place) => {
+          const distKm = calculateDistanceKm(
+            currentCoords.lat,
+            currentCoords.lng,
+            place.lat,
+            place.lng
+          );
           return {
-            id: `naver-${catId}-${idx}-${cleanName}`,
-            name: cleanName,
-            category: catId === "전체" ? (item.category || "출입가능시설") : catId,
-            dogSize: "전체",
-            address: item.roadAddress || item.address || `${area} 인근`,
-            lat: coords.lat,
-            lng: coords.lng,
-            hours: item.telephone ? `문의: ${item.telephone}` : "운영시간 문의 필요",
-            link: item.link || "",
-            tags: [
-              catId === "전체" ? "네이버 지역검색" : catId,
-              item.category ? item.category.split(">").pop().trim() : "공개후기 반영"
-            ],
-            ...stats
+            ...place,
+            distanceKm: distKm,
+            distanceText: formatDistance(distKm)
           };
         })
-        .filter(Boolean);
-
-      setApiFacilities(mapped);
-      if (mapped.length > 0) {
-        setApiNotice(`네이버 지역 검색 API ${mapped.length}건 불러옴 (${searchTerm})`);
-      } else {
-        setApiNotice("API 응답이 비어 있어 내장 시설 데이터로 표시합니다.");
-      }
-    } catch (err) {
-      setApiFacilities([]);
-      setApiNotice("프록시 미연결 상태라 내장 시설 데이터로 표시 중입니다.");
-    } finally {
-      setIsLoadingApi(false);
-    }
-  };
-
-  const requestCurrentLocation = () => {
-    if (!navigator.geolocation) {
-      setLocationStatus(`기본 기준 위치 (${userAddress || "전남 순천시"})`);
-      showToast("브라우저 위치 기능을 지원하지 않아 기본 좌표로 표시합니다.");
-      return;
-    }
-    setLocationStatus("현재 GPS 위치 불러오는 중...");
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const nextCoords = {
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude
-        };
-        setCurrentCoords(nextCoords);
-        setLocationStatus(`GPS 현재 위치 (${nextCoords.lat.toFixed(4)}, ${nextCoords.lng.toFixed(4)})`);
-        if (mapInstanceRef.current && window.naver && window.naver.maps) {
-          mapInstanceRef.current.setCenter(new window.naver.maps.LatLng(nextCoords.lat, nextCoords.lng));
-        }
-        showToast("📍 현재 위치 기준으로 반경 1km 시설을 갱신했습니다!");
-      },
-      () => {
-        setLocationStatus(`기본 기준 위치 (${userAddress || "전남 순천시"})`);
-        showToast("위치 권한이 없어 기본 기준 위치로 반경 1km를 계산합니다.");
-      },
-      { enableHighAccuracy: true, timeout: 7000 }
-    );
-  };
-
-  useEffect(() => {
-    requestCurrentLocation();
-    loadNaverFacilities("전체", "", regionKeyword, proxyUrl);
-  }, []);
-
-  useEffect(() => {
-    loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl);
-  }, [selectedCategory]);
-
-  useEffect(() => {
-    if (window.__naverMapLoadError || !window.naver || !window.naver.maps) {
-      setMapError("네이버 지도 API를 불러오지 못했습니다. 네이버 클라우드 플랫폼의 Maps 설정과 등록된 Web 서비스 URL을 확인해주세요.");
-      return;
-    }
-    if (!mapRef.current) return;
-
-    try {
-      const map = new window.naver.maps.Map(mapRef.current, {
-        center: new window.naver.maps.LatLng(currentCoords.lat, currentCoords.lng),
-        zoom: 15,
-        minZoom: 7,
-        zoomControl: true,
-        zoomControlOptions: {
-          position: window.naver.maps.Position.TOP_RIGHT
-        }
-      });
-      mapInstanceRef.current = map;
-
-      window.setTimeout(() => {
-        if (map && mapRef.current) {
-          window.naver.maps.Event.trigger(map, "resize");
-        }
-      }, 100);
-    } catch (error) {
-      console.error("네이버 지도 생성 오류:", error);
-      setMapError("지도를 표시하지 못했습니다.");
-    }
-  }, [currentCoords.lat, currentCoords.lng]);
-
-  const sourceList = apiFacilities.length > 0 ? apiFacilities : ALL_FACILITIES;
-
-  const nearbyFacilities = sourceList
-    .map((place) => {
-      const distKm = calculateDistanceKm(
-        currentCoords.lat,
-        currentCoords.lng,
-        place.lat,
-        place.lng
-      );
-      return {
-        ...place,
-        distanceKm: distKm,
-        distanceText: formatDistance(distKm)
-      };
-    })
-    .filter((place) => place.distanceKm <= RADIUS_KM)
-    .filter((place) => {
-      const matchCategory =
-        selectedCategory === "전체" ||
-        place.category === selectedCategory ||
-        place.tags.includes(selectedCategory);
-      const matchSearch =
-        !searchQuery.trim() ||
-        place.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        place.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
-      return matchCategory && matchSearch;
-    })
-    .sort((a, b) => {
-      if (sortMode === "distance") {
-        return a.distanceKm - b.distanceKm;
-      }
-      return (b.sentimentScore ?? 0) - (a.sentimentScore ?? 0);
-    });
-
-  const activePlace =
-    nearbyFacilities.find((p) => p.id === selectedPlaceId) || nearbyFacilities[0] || null;
-
-  return (
-    <div className="pb-24 flex flex-col">
-      {/* 현재 위치 & 지역 키워드 바 */}
-      <div className="px-4 py-2.5 bg-[#03C75A]/10 border-b border-[#03C75A]/20 flex items-center justify-between gap-2">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <span className="px-1.5 py-0.5 rounded bg-[#03C75A] text-white text-[10px] font-black shrink-0">
-              반경 1km
-            </span>
-            <span className="text-xs font-extrabold text-gray-800 truncate">
-              📍 {locationStatus}
-            </span>
-          </div>
-          <div className="mt-1 flex items-center gap-1.5 flex-wrap">
-            <span className="text-[10px] text-gray-500 font-bold">지역:</span>
-            <input
-              type="text"
-              value={regionKeyword}
-              onChange={(e) => setRegionKeyword(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl);
-              }}
-              placeholder="예: 순천"
-              className="px-2 py-0.5 rounded-md bg-white border border-[#03C75A]/30 text-[11px] font-bold text-gray-800 w-20 focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={() => loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl)}
-              className="px-2 py-0.5 rounded-md bg-gray-900 text-white text-[10px] font-bold"
-            >
-              API 조회
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowProxyBox((prev) => !prev)}
-              className="px-2 py-0.5 rounded-md bg-white border border-gray-300 text-gray-700 text-[10px] font-bold"
-            >
-              프록시 설정
-            </button>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={requestCurrentLocation}
-          className="text-[11px] font-extrabold text-[#029E47] bg-white px-2.5 py-1 rounded-xl border border-[#03C75A]/30 shrink-0"
-        >
-          위치 갱신
-        </button>
-      </div>
-
-      {showProxyBox && (
-        <div className="px-4 py-2.5 bg-amber-50 border-b border-amber-200 space-y-1.5">
-          <label className="text-[10px] font-extrabold text-amber-950 block">
-            네이버 지역 검색 프록시 엔드포인트 (단독 테스트용)
-          </label>
-          <div className="flex gap-1.5">
-            <input
-              type="text"
-              value={proxyUrl}
-              onChange={(e) => setProxyUrl(e.target.value)}
-              placeholder="http://localhost:3000/api/naver/local"
-              className="flex-1 px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-[11px] focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={() => loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl)}
-              className="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-[11px] font-bold shrink-0"
-            >
-              적용
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* 검색창 & 태그 필터 */}
-      <div className="p-3.5 bg-white border-b border-amber-100 space-y-2.5 sticky top-[56px] z-20 shadow-2xs">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl);
-          }}
-          className="relative"
-        >
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="유치원, 호텔, 반려견용품샵 검색 후 Enter..."
-            className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-gray-100 text-xs font-medium text-gray-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#03C75A]/50"
-          />
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-            <Icon name="search" className="w-4 h-4" />
-          </div>
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-            >
-              <Icon name="x" className="w-4 h-4" />
-            </button>
-          )}
-        </form>
-
-        <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          {categoryTags.map((tag) => (
-            <button
-              key={tag.id}
-              type="button"
-              onClick={() => setSelectedCategory(tag.id)}
-              className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition ${
-                selectedCategory === tag.id
-                  ? "bg-[#03C75A] text-white shadow-xs"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200/70"
-              }`}
-            >
-              <span>{tag.icon}</span>
-              <span>{tag.label}</span>
-            </button>
-          ))}
-        </div>
-
-        {isLoadingApi && (
-          <p className="text-[11px] font-bold text-[#029E47]">
-            🔄 네이버 지역 검색 API 조회 중...
-          </p>
-        )}
-        {apiNotice && (
-          <p className="text-[11px] font-medium text-amber-900 bg-amber-50 px-2.5 py-1.5 rounded-xl">
-            {apiNotice}
-          </p>
-        )}
-      </div>
-
-      {/* 네이버 지도 영역 */}
-      <div className="relative w-full border-b border-gray-200 bg-gray-100">
-        <div
-          ref={mapRef}
-          id="nearby-naver-map"
-          className="w-full"
-          style={{ width: "100%", height: "300px", minHeight: "300px" }}
-        ></div>
-        {mapError && (
-          <div className="absolute inset-0 flex items-center justify-center p-5 bg-gray-50 text-center">
-            <div className="max-w-sm">
-              <div className="text-3xl mb-2">🗺️</div>
-              <p className="text-sm font-bold text-gray-700">지도를 표시할 수 없습니다.</p>
-              <p className="text-xs text-gray-500 mt-1">{mapError}</p>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* 감성 리뷰점수순 정렬 리스트 */}
-      <div className="p-4 space-y-3">
-        <div className="flex items-center justify-between">
-          <h3 className="text-xs font-extrabold text-gray-800">
-            반경 1km 시설 <span className="text-[#03C75A]">{nearbyFacilities.length}곳</span>
-          </h3>
-          <button
-            type="button"
-            onClick={() => setSortMode((prev) => (prev === "sentiment" ? "distance" : "sentiment"))}
-            className="text-[11px] font-bold text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full"
-          >
-            {sortMode === "sentiment" ? "⭐ 감성 리뷰점수순" : "📍 거리순"}
-          </button>
-        </div>
-
-        {nearbyFacilities.length === 0 ? (
-          <div className="bg-white rounded-2xl p-8 text-center text-xs text-gray-400 border border-gray-100">
-            현재 위치 반경 1km 내에 선택한 태그와 일치하는 시설이 없습니다.
-          </div>
-        ) : (
-          nearbyFacilities.map((place, idx) => {
-            const isSelected = activePlace && activePlace.id === place.id;
-            return (
-              <div
-                key={place.id}
-                onClick={() => setSelectedPlaceId(place.id)}
-                className={`bg-white p-4 rounded-2xl border transition cursor-pointer space-y-2 ${
-                  isSelected
-                    ? "border-[#03C75A] ring-2 ring-[#03C75A]/15 shadow-sm"
-                    : "border-gray-100 shadow-2xs hover:border-gray-300"
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-gray-900 text-white">
-                        #{idx + 1}
-                      </span>
-                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#03C75A]/10 text-[#029E47]">
-                        {place.category}
-                      </span>
-                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-100 text-amber-950">
-                        감성 {place.sentimentScore.toFixed(2)}점 · {place.sentimentLabel}
-                      </span>
-                    </div>
-                    <h4 className="text-sm font-extrabold text-gray-900 mt-1">{place.name}</h4>
-                  </div>
-                  <span className="text-xs font-extrabold text-[#03C75A] bg-[#03C75A]/10 px-2.5 py-1 rounded-xl shrink-0">
-                    {place.distanceText}
-                  </span>
-                </div>
-
-                <p className="text-[11px] text-gray-500">{place.address}</p>
-                <p className="text-[11px] text-gray-600 font-medium">🕒 {place.hours}</p>
-
-                {place.reviews && place.reviews.length > 0 && (
-                  <div className="bg-amber-50/70 rounded-xl p-2.5 space-y-1 border border-amber-100">
-                    <div className="text-[10px] font-extrabold text-amber-900">
-                      공개 후기 감성분석 ({place.reviewCount}건)
-                    </div>
-                    {place.reviews.map((rev, rIdx) => (
-                      <p key={rIdx} className="text-[11px] text-gray-700 truncate">
-                        • [{rev.sentiment}/{rev.score}점] {rev.text}
-                      </p>
-                    ))}
-                  </div>
-                )}
-
-                <div className="flex items-center justify-between gap-2 pt-0.5">
-                  <div className="flex gap-1.5 flex-wrap">
-                    {place.tags.map((t, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md font-medium"
-                      >
-                        #{t}
-                      </span>
-                    ))}
-                  </div>
-                  {place.link && (
-                    <a
-                      href={place.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-[10px] font-bold text-[#029E47] underline shrink-0"
-                    >
-                      상세보기
-                    </a>
-                  )}
-                </div>
-              </div>
-            );
-          })
-        )}
-      </div>
-    </div>
-  );
-}
-
-  }
-
-    // --- 페이지 3: 공지사항 페이지 ---
-    function NoticePage({ role, notices, onAddNotice, showToast }) {
-      const [subTab, setSubTab] = useState("전체");
-      const [selectedNotice, setSelectedNotice] = useState(null);
-      const [isWriting, setIsWriting] = useState(false);
-
-      const [newCategory, setNewCategory] = useState("공지사항");
-      const [newTitle, setNewTitle] = useState("");
-      const [newContent, setNewContent] = useState("");
-
-      const filteredNotices =
-        subTab === "전체" ? notices : notices.filter((item) => item.category === subTab);
-
-      const handleCreateNotice = (e) => {
-        e.preventDefault();
-        if (!newTitle.trim() || !newContent.trim()) return;
-        onAddNotice({
-          id: Date.now(),
-          category: newCategory,
-          title: newTitle,
-          date: "2026.12.13",
-          author: "이솔이 선생님",
-          pinned: false,
-          content: newContent
+        .filter((place) => place.distanceKm <= radiusKm)
+        .filter((place) => {
+          const matchCategory =
+            selectedCategory === "전체" ||
+            place.category === selectedCategory ||
+            place.tags.includes(selectedCategory);
+          const matchSearch =
+            !searchQuery.trim() ||
+            place.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            place.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
+          return matchCategory && matchSearch;
+        })
+        .sort((a, b) => {
+          if (sortMode === "distance") {
+            return a.distanceKm - b.distanceKm;
+          }
+          return (b.sentimentScore ?? 0) - (a.sentimentScore ?? 0);
         });
-        setNewTitle("");
-        setNewContent("");
-        setIsWriting(false);
-        showToast("📢 공지사항이 등록되었습니다!");
-      };
+
+      const activePlace =
+        nearbyFacilities.find((p) => p.id === selectedPlaceId) || nearbyFacilities[0] || null;
 
       return (
-        <div className="pb-24">
-          <div className="px-4 py-3 bg-[#FFFDF9] border-b border-amber-100 flex items-center justify-between sticky top-[56px] z-20">
-            <div className="flex gap-1.5 bg-amber-100/70 p-1 rounded-2xl">
-              {["전체", "공지사항", "행사 안내"].map((tab) => (
+        <div className="pb-24 flex flex-col">
+          <div className="px-4 py-2.5 bg-[#03C75A]/10 border-b border-[#03C75A]/20 flex items-center justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5 flex-wrap">
                 <button
-                  key={tab}
-                  onClick={() => setSubTab(tab)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${
-                    subTab === tab ? "bg-white text-amber-950 shadow-xs" : "text-amber-800/70 hover:text-amber-950"
+                  type="button"
+                  onClick={() => setRadiusKm((prev) => (prev === 1.0 ? 5.0 : 1.0))}
+                  className="px-2 py-0.5 rounded bg-[#03C75A] text-white text-[10px] font-black shrink-0"
+                  title="클릭 시 1km / 5km 전환"
+                >
+                  반경 {radiusKm}km
+                </button>
+                <span className="text-xs font-extrabold text-gray-800 truncate">
+                  📍 {locationStatus}
+                </span>
+              </div>
+              <div className="mt-1 flex items-center gap-1.5 flex-wrap">
+                <span className="text-[10px] text-gray-500 font-bold">지역:</span>
+                <input
+                  type="text"
+                  value={regionKeyword}
+                  onChange={(e) => setRegionKeyword(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl);
+                  }}
+                  placeholder="예: 순천"
+                  className="px-2 py-0.5 rounded-md bg-white border border-[#03C75A]/30 text-[11px] font-bold text-gray-800 w-20 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl)}
+                  className="px-2 py-0.5 rounded-md bg-gray-900 text-white text-[10px] font-bold"
+                >
+                  API 조회
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowProxyBox((prev) => !prev)}
+                  className="px-2 py-0.5 rounded-md bg-white border border-gray-300 text-gray-700 text-[10px] font-bold"
+                >
+                  경로 설정
+                </button>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={requestCurrentLocation}
+              className="text-[11px] font-extrabold text-[#029E47] bg-white px-2.5 py-1 rounded-xl border border-[#03C75A]/30 shrink-0"
+            >
+              위치 갱신
+            </button>
+          </div>
+
+          {showProxyBox && (
+            <div className="px-4 py-2.5 bg-amber-50 border-b border-amber-200 space-y-1.5">
+              <label className="text-[10px] font-extrabold text-amber-950 block">
+                프록시 엔드포인트 경로
+              </label>
+              <div className="flex gap-1.5">
+                <input
+                  type="text"
+                  value={proxyUrl}
+                  onChange={(e) => setProxyUrl(e.target.value)}
+                  placeholder="/api/naver/local"
+                  className="flex-1 px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-[11px] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl)}
+                  className="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-[11px] font-bold shrink-0"
+                >
+                  적용
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div className="p-3.5 bg-white border-b border-amber-100 space-y-2.5 sticky top-[56px] z-20 shadow-2xs">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl);
+              }}
+              className="relative"
+            >
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="유치원, 호텔, 반려견용품샵 검색 후 Enter..."
+                className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-gray-100 text-xs font-medium text-gray-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#03C75A]/50"
+              />
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                <Icon className="w-4 h-4" name="search"/>
+              </div>
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                >
+                  <Icon className="w-4 h-4" name="x"/>
+                </button>
+              )}
+            </form>
+
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              {categoryTags.map((tag) => (
+                <button
+                  key={tag.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(tag.id)}
+                  className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition ${
+                    selectedCategory === tag.id
+                      ? "bg-[#03C75A] text-white shadow-xs"
+                      : "bg-gray-100 text-gray-700 hover:bg-gray-200/70"
                   }`}
                 >
-                  {tab}
+                  <span>{tag.icon}</span>
+                  <span>{tag.label}</span>
                 </button>
               ))}
             </div>
 
-            {role === "teacher" && (
-              <button
-                onClick={() => setIsWriting(true)}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold shadow-xs"
-              >
-                <Icon name="plus" className="w-3.5 h-3.5" />
-                <span>글쓰기</span>
-              </button>
+            {isLoadingApi && (
+              <p className="text-[11px] font-bold text-[#029E47]">
+                🔄 네이버 지역 검색 API 조회 중...
+              </p>
+            )}
+            {apiNotice && (
+              <p className="text-[11px] font-medium text-amber-900 bg-amber-50 px-2.5 py-1.5 rounded-xl break-all">
+                {apiNotice}
+              </p>
+            )}
+          </div>
+
+          <div className="relative w-full border-b border-gray-200 bg-gray-100">
+            <div
+              ref={mapRef}
+              id="nearby-naver-map"
+              className="w-full"
+              style={{ width: "100%", height: "300px", minHeight: "300px" }}
+            ></div>
+            {mapError && (
+              <div className="absolute inset-0 flex items-center justify-center p-5 bg-gray-50 text-center">
+                <div className="max-w-sm">
+                  <div className="text-3xl mb-2">🗺️</div>
+                  <p className="text-sm font-bold text-gray-700">지도를 표시할 수 없습니다.</p>
+                  <p className="text-xs text-gray-500 mt-1">{mapError}</p>
+                </div>
+              </div>
             )}
           </div>
 
           <div className="p-4 space-y-3">
-            {filteredNotices.map((notice) => (
-              <div
-                key={notice.id}
-                onClick={() => setSelectedNotice(notice)}
-                className="bg-white p-4 rounded-2xl border border-amber-100 shadow-2xs hover:border-amber-300 transition cursor-pointer space-y-2"
+            <div className="flex items-center justify-between">
+              <h3 className="text-xs font-extrabold text-gray-800">
+                반경 {radiusKm}km 시설 <span className="text-[#03C75A]">{nearbyFacilities.length}곳</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setSortMode((prev) => (prev === "sentiment" ? "distance" : "sentiment"))}
+                className="text-[11px] font-bold text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${
-                        notice.category === "행사 안내"
-                          ? "bg-rose-100 text-rose-700"
-                          : "bg-amber-100 text-amber-800"
-                      }`}
-                    >
-                      {notice.category}
-                    </span>
-                    {notice.pinned && <span className="text-[10px] font-bold text-amber-600">📌 필독</span>}
-                  </div>
-                  <span className="text-[11px] text-gray-400">{notice.date}</span>
-                </div>
-                <h3 className="text-sm font-extrabold text-gray-800 leading-snug">{notice.title}</h3>
-                <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">{notice.content}</p>
-                <div className="pt-1 text-[11px] text-gray-400 font-medium">작성자: {notice.author}</div>
-              </div>
-            ))}
-          </div>
+                {sortMode === "sentiment" ? "⭐ 감성 리뷰점수순" : "📍 거리순"}
+              </button>
+            </div>
 
-          {selectedNotice && (
-            <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 animate-fadeIn">
-              <div className="bg-white w-full max-w-[390px] rounded-3xl p-5 shadow-2xl space-y-4">
-                <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                  <span
-                    className={`text-xs font-extrabold px-2.5 py-1 rounded-full ${
-                      selectedNotice.category === "행사 안내"
-                        ? "bg-rose-100 text-rose-700"
-                        : "bg-amber-100 text-amber-800"
+            {nearbyFacilities.length === 0 ? (
+              <div className="bg-white rounded-2xl p-8 text-center text-xs text-gray-400 border border-gray-100">
+                현재 기준 위치 반경 {radiusKm}km 내에 선택한 태그와 일치하는 시설이 없습니다.
+              </div>
+            ) : (
+              nearbyFacilities.map((place, idx) => {
+                const isSelected = activePlace && activePlace.id === place.id;
+                return (
+                  <div
+                    key={place.id}
+                    onClick={() => setSelectedPlaceId(place.id)}
+                    className={`bg-white p-4 rounded-2xl border transition cursor-pointer space-y-2 ${
+                      isSelected
+                        ? "border-[#03C75A] ring-2 ring-[#03C75A]/15 shadow-sm"
+                        : "border-gray-100 shadow-2xs hover:border-gray-300"
                     }`}
                   >
-                    {selectedNotice.category}
-                  </span>
-                  <button onClick={() => setSelectedNotice(null)} className="p-1 rounded-full hover:bg-gray-100">
-                    <Icon name="x" className="w-5 h-5 text-gray-500" />
-                  </button>
-                </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-gray-900 leading-snug">{selectedNotice.title}</h3>
-                  <p className="text-xs text-gray-400 mt-1">
-                    {selectedNotice.date} · {selectedNotice.author}
-                  </p>
-                </div>
-                <div className="bg-amber-50/50 p-4 rounded-2xl text-xs text-gray-700 leading-relaxed whitespace-pre-line">
-                  {selectedNotice.content}
-                </div>
-                <button
-                  onClick={() => setSelectedNotice(null)}
-                  className="w-full py-2.5 rounded-xl bg-amber-500 text-white font-bold text-xs"
-                >
-                  확인
-                </button>
-              </div>
-            </div>
-          )}
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-gray-900 text-white">
+                            #{idx + 1}
+                          </span>
+                          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#03C75A]/10 text-[#029E47]">
+                            {place.category}
+                          </span>
+                          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-100 text-amber-950">
+                            감성 {place.sentimentScore.toFixed(2)}점 · {place.sentimentLabel}
+                          </span>
+                        </div>
+                        <h4 className="text-sm font-extrabold text-gray-900 mt-1">{place.name}</h4>
+                      </div>
+                      <span className="text-xs font-extrabold text-[#03C75A] bg-[#03C75A]/10 px-2.5 py-1 rounded-xl shrink-0">
+                        {place.distanceText}
+                      </span>
+                    </div>
 
-          {isWriting && (
-            <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center animate-fadeIn">
-              <div className="bg-white w-full max-w-[430px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-extrabold text-base text-gray-900">👩‍🏫 공지사항 / 행사 안내 등록</h3>
-                  <button onClick={() => setIsWriting(false)}>
-                    <Icon name="x" className="w-5 h-5 text-gray-500" />
-                  </button>
-                </div>
-                <form onSubmit={handleCreateNotice} className="space-y-3">
-                  <div className="flex gap-2">
-                    {["공지사항", "행사 안내"].map((cat) => (
-                      <button
-                        type="button"
-                        key={cat}
-                        onClick={() => setNewCategory(cat)}
-                        className={`flex-1 py-2 rounded-xl text-xs font-extrabold border ${
-                          newCategory === cat
-                            ? "bg-amber-500 text-white border-amber-500"
-                            : "bg-gray-50 text-gray-600 border-gray-200"
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    ))}
+                    <p className="text-[11px] text-gray-500">{place.address}</p>
+                    <p className="text-[11px] text-gray-600 font-medium">🕒 {place.hours}</p>
+
+                    {place.reviews && place.reviews.length > 0 && (
+                      <div className="bg-amber-50/70 rounded-xl p-2.5 space-y-1 border border-amber-100">
+                        <div className="text-[10px] font-extrabold text-amber-900">
+                          공개 후기 감성분석 ({place.reviewCount}건)
+                        </div>
+                        {place.reviews.map((rev, rIdx) => (
+                          <p key={rIdx} className="text-[11px] text-gray-700 truncate">
+                            • [{rev.sentiment}/{rev.score}점] {rev.text}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between gap-2 pt-0.5">
+                      <div className="flex gap-1.5 flex-wrap">
+                        {place.tags.map((t, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md font-medium"
+                          >
+                            #{t}
+                          </span>
+                        ))}
+                      </div>
+                      {place.link && (
+                        <a
+                          href={place.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="text-[10px] font-bold text-[#029E47] underline shrink-0"
+                        >
+                          상세보기
+                        </a>
+                      )}
+                    </div>
                   </div>
-                  <input
-                    type="text"
-                    placeholder="제목을 입력하세요"
-                    value={newTitle}
-                    onChange={(e) => setNewTitle(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold focus:outline-none"
-                  />
-                  <textarea
-                    rows={4}
-                    placeholder="공지 내용을 입력하세요"
-                    value={newContent}
-                    onChange={(e) => setNewContent(e.target.value)}
-                    className="w-full p-3.5 rounded-xl border border-gray-200 text-xs leading-relaxed focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="w-full py-3 rounded-xl bg-amber-500 text-white font-extrabold text-xs shadow-md"
-                  >
-                    등록하기
-                  </button>
-                </form>
-              </div>
-            </div>
-          )}
+                );
+              })
+            )}
+          </div>
         </div>
       );
     }
 
-    // --- 페이지 4: 로그인 / 회원가입 페이지 ---
-    function AuthPage({ role, setRole, userInfo, setUserInfo, showToast }) {
-      const [mode, setMode] = useState("signup");
-      const [selectedRole, setSelectedRole] = useState(role);
-      const [email, setEmail] = useState("bori_mom@mungmung.kr");
-      const [password, setPassword] = useState("12345678");
-      const [name, setName] = useState("");
-      const [dogOrClass, setDogOrClass] = useState("");
-      const [address, setAddress] = useState(userInfo.address || "서울 강남구 역삼동 123-45");
-      const [detailAddress, setDetailAddress] = useState("멍멍아파트 101동 502호");
+    function CommunityPage({ diaries, selectedDate, setSelectedDate, qnaList, itemsList }) {
+      const [subMenu, setSubMenu] = useState("diary");
+      const currentDiary = diaries[selectedDate] || Object.values(diaries)[0];
 
-      const handleSearchAddressMock = () => {
-        const presets = [
-          "서울 강남구 역삼동 123-45",
-          "서울 마포구 연남동 224-12",
-          "경기 성남시 분당구 정자동 178-1"
-        ];
-        const next = presets[(presets.indexOf(address) + 1) % presets.length];
-        setAddress(next);
-        showToast(`📮 주소가 '${next}'(으)로 입력되었습니다! '내 주변' 지도 중심에 반영됩니다.`);
-      };
+      return (
+        <div className="p-4 pb-24 space-y-4">
+          <div className="grid grid-cols-3 bg-amber-100/80 p-1 rounded-2xl">
+            <button
+              onClick={() => setSubMenu("diary")}
+              className={`py-2 rounded-xl text-xs font-extrabold ${
+                subMenu === "diary" ? "bg-white text-amber-950 shadow-xs" : "text-amber-800/75"
+              }`}
+            >
+              🎨 그림일기
+            </button>
+            <button
+              onClick={() => setSubMenu("qna")}
+              className={`py-2 rounded-xl text-xs font-extrabold ${
+                subMenu === "qna" ? "bg-white text-amber-950 shadow-xs" : "text-amber-800/75"
+              }`}
+            >
+              🩺 육아 QnA
+            </button>
+            <button
+              onClick={() => setSubMenu("items")}
+              className={`py-2 rounded-xl text-xs font-extrabold ${
+                subMenu === "items" ? "bg-white text-amber-950 shadow-xs" : "text-amber-800/75"
+              }`}
+            >
+              🛍️ 육아템
+            </button>
+          </div>
 
-      const handleAuthSubmit = (e) => {
+          {subMenu === "diary" && currentDiary && (
+            <div className="bg-white rounded-3xl p-4 border border-amber-200 space-y-3">
+              <div className="flex justify-between text-xs font-bold text-amber-900">
+                <span>📅 {currentDiary.date}</span>
+                <span>{currentDiary.dogName}</span>
+              </div>
+              <div className="h-44 rounded-2xl overflow-hidden border border-amber-200">
+                <CrayonDogIllustration type="{currentDiary.illustrationType}"/>
+              </div>
+              <p className="font-handwriting text-xl text-gray-800">{currentDiary.content}</p>
+            </div>
+          )}
+
+          {subMenu === "qna" &&
+            qnaList.map((q) => (
+              <div key={q.id} className="bg-white p-4 rounded-2xl border border-amber-100 space-y-1">
+                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">
+                  {q.tag}
+                </span>
+                <h3 className="text-sm font-extrabold text-gray-900">{q.title}</h3>
+                <p className="text-xs text-gray-600">{q.content}</p>
+              </div>
+            ))}
+
+          {subMenu === "items" &&
+            itemsList.map((item) => (
+              <div key={item.id} className="bg-white p-4 rounded-2xl border border-amber-100 space-y-1">
+                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                  {item.category}
+                </span>
+                <h3 className="text-sm font-extrabold text-gray-900">{item.title}</h3>
+                <p className="text-xs text-amber-700 font-bold">{item.itemName} · {item.price}</p>
+              </div>
+            ))}
+        </div>
+      );
+    }
+
+    function NoticePage({ notices }) {
+      return (
+        <div className="p-4 pb-24 space-y-3">
+          {notices.map((n) => (
+            <div key={n.id} className="bg-white p-4 rounded-2xl border border-amber-100 space-y-1.5">
+              <div className="flex justify-between text-[11px] text-gray-400">
+                <span className="font-bold text-amber-800">{n.category}</span>
+                <span>{n.date}</span>
+              </div>
+              <h3 className="text-sm font-extrabold text-gray-900">{n.title}</h3>
+              <p className="text-xs text-gray-600">{n.content}</p>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    function AuthPage({ userInfo, setUserInfo, showToast }) {
+      const [address, setAddress] = useState(userInfo.address || "전남 순천시 중앙로 인근");
+
+      const handleSave = (e) => {
         e.preventDefault();
-        const fullAddr = detailAddress.trim() ? `${address} ${detailAddress}` : address;
-        setRole(selectedRole);
-        setUserInfo({
-          loggedIn: true,
-          name: name || (selectedRole === "teacher" ? "이솔이 선생님" : "보리 보호자님"),
-          subInfo:
-            dogOrClass ||
-            (selectedRole === "teacher" ? "햇살반 담임 선생님" : "반려견: 보리 (골든리트리버)"),
-          address: address || "서울 강남구 역삼동 123-45",
-          fullAddress: fullAddr
-        });
-        showToast(
-          mode === "signup"
-            ? "🎉 회원가입 완료! 등록한 주소를 중심으로 '내 주변' 지도가 설정되었습니다."
-            : selectedRole === "teacher"
-            ? "👩‍🏫 유치원 선생님 계정으로 로그인되었습니다!"
-            : "🐶 반려견 보호자 계정으로 로그인되었습니다!"
-        );
+        setUserInfo((prev) => ({ ...prev, address, fullAddress: address }));
+        showToast("📍 기준 주소가 저장되었습니다!");
       };
 
       return (
-        <div className="p-5 pb-24 space-y-5">
-          <div className="bg-gradient-to-br from-amber-400 to-amber-500 rounded-3xl p-5 text-amber-950 shadow-md">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-extrabold bg-white/40 px-2.5 py-0.5 rounded-full">
-                현재 접속 정보
-              </span>
-              <span className="text-xs font-bold">
-                {role === "teacher" ? "👩‍🏫 유치원 선생님" : "🐶 반려견 보호자"}
-              </span>
-            </div>
-            <h2 className="text-lg font-extrabold mt-2">{userInfo.name}</h2>
-            <p className="text-xs opacity-90 mt-0.5">{userInfo.subInfo}</p>
-
-            <div className="mt-3 bg-white/90 rounded-2xl p-3 text-xs space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="font-extrabold text-amber-950">📍 내 주변 지도 기준 주소</span>
-                <span className="text-[10px] font-bold text-[#03C75A] bg-[#03C75A]/10 px-2 py-0.5 rounded-full">
-                  연동됨
-                </span>
-              </div>
-              <p className="text-gray-800 font-semibold">{userInfo.fullAddress || userInfo.address}</p>
-            </div>
+        <form onSubmit={handleSave} className="p-5 pb-24 space-y-4">
+          <div className="bg-white p-5 rounded-3xl border border-amber-100 space-y-3">
+            <h2 className="text-base font-extrabold text-gray-900">기준 주소 설정</h2>
+            <input
+              type="text"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl border text-xs"
+            />
+            <button type="submit" className="w-full py-3 rounded-2xl bg-amber-500 text-white font-extrabold text-xs">
+              저장하기
+            </button>
           </div>
-
-          <div className="bg-white rounded-3xl p-5 border border-amber-100 shadow-xs space-y-4">
-            <div className="grid grid-cols-2 bg-gray-100 p-1 rounded-2xl">
-              <button
-                type="button"
-                onClick={() => setMode("login")}
-                className={`py-2 rounded-xl text-xs font-extrabold transition ${
-                  mode === "login" ? "bg-white text-gray-900 shadow-2xs" : "text-gray-500"
-                }`}
-              >
-                로그인
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("signup")}
-                className={`py-2 rounded-xl text-xs font-extrabold transition ${
-                  mode === "signup" ? "bg-white text-gray-900 shadow-2xs" : "text-gray-500"
-                }`}
-              >
-                회원가입 (주소 등록)
-              </button>
-            </div>
-
-            <div>
-              <label className="text-xs font-extrabold text-gray-700 block mb-1.5">회원 유형 선택</label>
-              <div className="grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setSelectedRole("owner")}
-                  className={`p-3 rounded-2xl border-2 text-left transition ${
-                    selectedRole === "owner" ? "border-amber-500 bg-amber-50" : "border-gray-200 bg-white"
-                  }`}
-                >
-                  <div className="text-xl">🐶</div>
-                  <div className="text-xs font-extrabold text-gray-900 mt-1">반려견 보호자</div>
-                  <div className="text-[10px] text-gray-500">일기 열람 · 내 주변 지도</div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedRole("teacher")}
-                  className={`p-3 rounded-2xl border-2 text-left transition ${
-                    selectedRole === "teacher" ? "border-amber-500 bg-amber-50" : "border-gray-200 bg-white"
-                  }`}
-                >
-                  <div className="text-xl">👩‍🏫</div>
-                  <div className="text-xs font-extrabold text-gray-900 mt-1">유치원 선생님</div>
-                  <div className="text-[10px] text-gray-500">일기 작성 · 보호자 소통</div>
-                </button>
-              </div>
-            </div>
-
-            <form onSubmit={handleAuthSubmit} className="space-y-3">
-              {mode === "signup" && (
-                <>
-                  <div>
-                    <label className="text-[11px] font-bold text-gray-600 block mb-1">이름</label>
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder={selectedRole === "teacher" ? "예: 이솔이 선생님" : "예: 김민지"}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-amber-400"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-bold text-gray-600 block mb-1">
-                      {selectedRole === "teacher" ? "담당 반 이름" : "반려견 이름 / 견종"}
-                    </label>
-                    <input
-                      type="text"
-                      value={dogOrClass}
-                      onChange={(e) => setDogOrClass(e.target.value)}
-                      placeholder={selectedRole === "teacher" ? "예: 햇살반 담임" : "예: 보리 (골든리트리버)"}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-amber-400"
-                    />
-                  </div>
-
-                  <div className="bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200/80 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-extrabold text-emerald-950">
-                        📍 거주지 주소 (필수 · 내 주변 지도 중심)
-                      </label>
-                      <span className="text-[10px] font-bold text-emerald-700">주변 시설 탐색용</span>
-                    </div>
-                    <div className="flex gap-1.5">
-                      <input
-                        type="text"
-                        value={address}
-                        onChange={(e) => setAddress(e.target.value)}
-                        placeholder="도로명 또는 지번 주소 입력"
-                        className="flex-1 px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-bold text-gray-800 focus:outline-none"
-                      />
-                      <button
-                        type="button"
-                        onClick={handleSearchAddressMock}
-                        className="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shrink-0 transition"
-                      >
-                        주소 검색
-                      </button>
-                    </div>
-                    <input
-                      type="text"
-                      value={detailAddress}
-                      onChange={(e) => setDetailAddress(e.target.value)}
-                      placeholder="상세 주소 입력 (예: 101동 502호)"
-                      className="w-full px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs text-gray-700 focus:outline-none"
-                    />
-                  </div>
-                </>
-              )}
-
-              <div>
-                <label className="text-[11px] font-bold text-gray-600 block mb-1">이메일</label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-amber-400"
-                />
-              </div>
-
-              <div>
-                <label className="text-[11px] font-bold text-gray-600 block mb-1">비밀번호</label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-amber-400"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs shadow-md transition"
-              >
-                {mode === "login"
-                  ? `${selectedRole === "teacher" ? "선생님" : "보호자"}으로 로그인하기`
-                  : "회원가입 및 주소 저장하기"}
-              </button>
-            </form>
-          </div>
-        </div>
+        </form>
       );
     }
 
-    // --- 메인 앱 컨테이너 ---
     function App() {
-      const [currentRoute, setCurrentRoute] = useState("/community");
-      const [role, setRole] = useState("owner");
+      const [currentRoute, setCurrentRoute] = useState("/nearby");
       const [selectedDate, setSelectedDate] = useState("2026-12-11");
-      const [diaries, setDiaries] = useState(INITIAL_DIARIES);
-      const [qnaList, setQnaList] = useState(INITIAL_QNA);
-      const [itemsList, setItemsList] = useState(INITIAL_ITEMS);
-      const [notices, setNotices] = useState(INITIAL_NOTICES);
+      const [diaries] = useState(INITIAL_DIARIES);
+      const [qnaList] = useState(INITIAL_QNA);
+      const [itemsList] = useState(INITIAL_ITEMS);
+      const [notices] = useState(INITIAL_NOTICES);
       const [toastMsg, setToastMsg] = useState("");
       const [userInfo, setUserInfo] = useState({
-        loggedIn: true,
         name: "보리 보호자님",
-        subInfo: "반려견: 보리 (골든리트리버)",
-        address: "서울 강남구 역삼동 123-45",
-        fullAddress: "서울 강남구 역삼동 123-45 멍멍아파트 101동 502호"
+        address: "전남 순천시 중앙로 인근",
+        fullAddress: "전남 순천시 중앙로 인근"
       });
 
       const showToast = (msg) => {
         setToastMsg(msg);
-        setTimeout(() => {
-          setToastMsg("");
-        }, 2800);
-      };
-
-      const toggleQuickRole = () => {
-        const nextRole = role === "owner" ? "teacher" : "owner";
-        setRole(nextRole);
-        setUserInfo((prev) => ({
-          ...prev,
-          name: nextRole === "teacher" ? "이솔이 선생님" : "보리 보호자님",
-          subInfo: nextRole === "teacher" ? "햇살반 담임 선생님" : "반려견: 보리 (골든리트리버)"
-        }));
-        showToast(
-          nextRole === "teacher"
-            ? "👩‍🏫 선생님 모드로 전환되었습니다 (일기/공지 작성 및 보호자 소통)"
-            : "🐶 보호자 모드로 전환되었습니다"
-        );
-      };
-
-      const handleAddDiary = (newDiary) => {
-        setDiaries((prev) => ({
-          ...prev,
-          [newDiary.date]: newDiary
-        }));
-      };
-
-      const handleSendDiaryMessage = (dateKey, newMsg) => {
-        setDiaries((prev) => {
-          const target = prev[dateKey];
-          if (!target) return prev;
-          return {
-            ...prev,
-            [dateKey]: {
-              ...target,
-              messages: [...(target.messages || []), newMsg]
-            }
-          };
-        });
-      };
-
-      const handleAddQna = (newPost) => {
-        setQnaList((prev) => [newPost, ...prev]);
-      };
-
-      const handleAddAnswer = (postId, newAnswer) => {
-        setQnaList((prev) =>
-          prev.map((q) => (q.id === postId ? { ...q, answers: [...q.answers, newAnswer] } : q))
-        );
-      };
-
-      const handleAddItem = (newItem) => {
-        setItemsList((prev) => [newItem, ...prev]);
-      };
-
-      const handleAddItemComment = (itemId, newComment) => {
-        setItemsList((prev) =>
-          prev.map((it) => (it.id === itemId ? { ...it, comments: [...it.comments, newComment] } : it))
-        );
-      };
-
-      const handleAddNotice = (newNotice) => {
-        setNotices((prev) => [newNotice, ...prev]);
+        setTimeout(() => setToastMsg(""), 2800);
       };
 
       return (
@@ -3062,74 +1053,33 @@ function NearbyPage({ userAddress, showToast }) {
           <div className="w-full max-w-[430px] min-h-screen bg-[#FFFBF2] shadow-2xl relative flex flex-col border-x border-amber-200/60">
             <header className="h-[56px] px-4 bg-white/95 backdrop-blur-sm border-b border-amber-100 flex items-center justify-between sticky top-0 z-30">
               <div onClick={() => setCurrentRoute("/community")} className="flex items-center gap-2 cursor-pointer">
-                <div className="w-8 h-8 rounded-2xl bg-amber-400 flex items-center justify-center text-lg shadow-2xs">
+                <div className="w-8 h-8 rounded-2xl bg-amber-400 flex items-center justify-center text-lg">
                   🐾
                 </div>
                 <div>
-                  <h1 className="text-sm font-black text-amber-950 tracking-tight leading-none">
-                    멍멍다이어리
-                  </h1>
+                  <h1 className="text-sm font-black text-amber-950 leading-none">멍멍다이어리</h1>
                   <span className="text-[10px] font-semibold text-amber-600">
                     반려견 유치원 & 육아 커뮤니티
                   </span>
                 </div>
               </div>
-
-              <button
-                onClick={toggleQuickRole}
-                title="클릭하여 보호자/선생님 권한 전환"
-                className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold flex items-center gap-1 transition shadow-2xs ${
-                  role === "teacher" ? "bg-amber-900 text-amber-100" : "bg-amber-100 text-amber-900"
-                }`}
-              >
-                <span>{role === "teacher" ? "👩‍🏫 선생님" : "🐶 보호자"}</span>
-                <span className="text-[9px] opacity-75">전환</span>
-              </button>
             </header>
 
             <main className="flex-1">
               {currentRoute === "/community" && (
-                <CommunityPage
-                  role={role}
-                  userInfo={userInfo}
-                  selectedDate={selectedDate}
-                  setSelectedDate={setSelectedDate}
-                  diaries={diaries}
-                  onAddDiary={handleAddDiary}
-                  onSendDiaryMessage={handleSendDiaryMessage}
-                  qnaList={qnaList}
-                  onAddQna={handleAddQna}
-                  onAddAnswer={handleAddAnswer}
-                  itemsList={itemsList}
-                  onAddItem={handleAddItem}
-                  onAddItemComment={handleAddItemComment}
-                  showToast={showToast}
-                />
+                <CommunityPage diaries="{diaries}" itemsList="{itemsList}" qnaList="{qnaList}" selectedDate="{selectedDate}" setSelectedDate="{setSelectedDate}"/>
               )}
               {currentRoute === "/nearby" && (
-                <NearbyPage userAddress={userInfo.address} showToast={showToast} />
+                <NearbyPage showToast="{showToast}" userAddress="{userInfo.address}"/>
               )}
-              {currentRoute === "/notice" && (
-                <NoticePage
-                  role={role}
-                  notices={notices}
-                  onAddNotice={handleAddNotice}
-                  showToast={showToast}
-                />
-              )}
+              {currentRoute === "/notice" && <NoticePage notices="{notices}"/>}
               {currentRoute === "/auth" && (
-                <AuthPage
-                  role={role}
-                  setRole={setRole}
-                  userInfo={userInfo}
-                  setUserInfo={setUserInfo}
-                  showToast={showToast}
-                />
+                <AuthPage setUserInfo="{setUserInfo}" showToast="{showToast}" userInfo="{userInfo}"/>
               )}
             </main>
 
             {toastMsg && (
-              <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px] bg-gray-900/95 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl text-center animate-fadeIn">
+              <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px] bg-gray-900/95 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl text-center">
                 {toastMsg}
               </div>
             )}
@@ -3137,49 +1087,41 @@ function NearbyPage({ userAddress, showToast }) {
             <nav className="fixed bottom-0 w-full max-w-[430px] bg-white/95 backdrop-blur-md border-t border-amber-100 px-2 py-2 grid grid-cols-4 z-30">
               <button
                 onClick={() => setCurrentRoute("/notice")}
-                className={`flex flex-col items-center gap-1 py-1 rounded-2xl transition ${
-                  currentRoute === "/notice"
-                    ? "text-amber-600 font-extrabold"
-                    : "text-gray-400 font-medium hover:text-gray-600"
+                className={`flex flex-col items-center gap-1 py-1 rounded-2xl ${
+                  currentRoute === "/notice" ? "text-amber-600 font-extrabold" : "text-gray-400"
                 }`}
               >
-                <Icon name="bell" className="w-5 h-5" />
+                <Icon className="w-5 h-5" name="bell"/>
                 <span className="text-[11px]">공지사항</span>
               </button>
 
               <button
                 onClick={() => setCurrentRoute("/nearby")}
-                className={`flex flex-col items-center gap-1 py-1 rounded-2xl transition ${
-                  currentRoute === "/nearby"
-                    ? "text-[#03C75A] font-extrabold"
-                    : "text-gray-400 font-medium hover:text-gray-600"
+                className={`flex flex-col items-center gap-1 py-1 rounded-2xl ${
+                  currentRoute === "/nearby" ? "text-[#03C75A] font-extrabold" : "text-gray-400"
                 }`}
               >
-                <Icon name="mapPin" className="w-5 h-5" />
+                <Icon className="w-5 h-5" name="mapPin"/>
                 <span className="text-[11px]">내 주변</span>
               </button>
 
               <button
                 onClick={() => setCurrentRoute("/community")}
-                className={`flex flex-col items-center gap-1 py-1 rounded-2xl transition ${
-                  currentRoute === "/community"
-                    ? "text-amber-600 font-extrabold"
-                    : "text-gray-400 font-medium hover:text-gray-600"
+                className={`flex flex-col items-center gap-1 py-1 rounded-2xl ${
+                  currentRoute === "/community" ? "text-amber-600 font-extrabold" : "text-gray-400"
                 }`}
               >
-                <Icon name="community" className="w-5 h-5" />
+                <Icon className="w-5 h-5" name="community"/>
                 <span className="text-[11px]">커뮤니티</span>
               </button>
 
               <button
                 onClick={() => setCurrentRoute("/auth")}
-                className={`flex flex-col items-center gap-1 py-1 rounded-2xl transition ${
-                  currentRoute === "/auth"
-                    ? "text-amber-600 font-extrabold"
-                    : "text-gray-400 font-medium hover:text-gray-600"
+                className={`flex flex-col items-center gap-1 py-1 rounded-2xl ${
+                  currentRoute === "/auth" ? "text-amber-600 font-extrabold" : "text-gray-400"
                 }`}
               >
-                <Icon name="user" className="w-5 h-5" />
+                <Icon className="w-5 h-5" name="user"/>
                 <span className="text-[11px]">로그인</span>
               </button>
             </nav>
@@ -3189,9 +1131,7 @@ function NearbyPage({ userAddress, showToast }) {
     }
 
     const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<App />);
+    root.render(<App/>);
   </script>
 </body>
 </html>
-```[cite: 1]
-
