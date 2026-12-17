@@ -2066,288 +2066,516 @@
 
     // --- 페이지 2: 내 주변 (감성분석 리뷰 평균 점수 순 기본 정렬) ---
     function NearbyPage({ userAddress, showToast }) {
-      const [searchQuery, setSearchQuery] = useState("");
-      const [selectedCategory, setSelectedCategory] = useState("전체");
-      const [selectedDogSize, setSelectedDogSize] = useState("전체");
-      const [selectedPlaceId, setSelectedPlaceId] = useState("pl-bauraum");
-      const [sortMode, setSortMode] = useState("sentiment"); // "sentiment" | "distance"
-      const [mapError, setMapError] = useState("");
-      const mapRef = useRef(null);
+      // HTML 태그 제거 유틸
+function stripHtmlTags(str = "") {
+  return str.replace(/<[^>]*>?/gm, "").trim();
+}
 
-      useEffect(() => {
-        if (window.__naverMapLoadError || !window.naver || !window.naver.maps) {
-          setMapError("네이버 지도 API를 불러오지 못했습니다. 네이버 클라우드 플랫폼의 Maps 설정과 등록된 Web 서비스 URL을 확인해주세요.");
-          console.error("네이버 지도 API 로드 실패");
-          return;
-        }
+// 네이버 지역 검색 API의 mapx, mapy를 위도(lat), 경도(lng)로 변환
+function parseNaverCoords(mapx, mapy) {
+  const rawX = Number(mapx);
+  const rawY = Number(mapy);
+  if (!Number.isFinite(rawX) || !Number.isFinite(rawY)) return null;
 
-        if (!mapRef.current) {
-          setMapError("지도 화면을 찾을 수 없습니다.");
-          return;
-        }
+  // 1e7 스케일(예: 1274872000, 349506000) 또는 이미 소수점 위/경도인 경우 처리
+  const lng = Math.abs(rawX) > 10000 ? rawX / 1e7 : rawX;
+  const lat = Math.abs(rawY) > 10000 ? rawY / 1e7 : rawY;
 
-        try {
-          const map = new window.naver.maps.Map(mapRef.current, {
-            center: new window.naver.maps.LatLng(37.5006, 127.0365),
-            zoom: 14,
-            minZoom: 7,
-            zoomControl: true,
-            zoomControlOptions: {
-              position: window.naver.maps.Position.TOP_RIGHT
-            }
-          });
+  if (lat < 32 || lat > 44 || lng < 123 || lng > 133) return null;
+  return { lat, lng };
+}
 
-          window.setTimeout(() => {
-            if (map && mapRef.current) {
-              window.naver.maps.Event.trigger(map, "resize");
-            }
-          }, 100);
-        } catch (error) {
-          console.error("네이버 지도 생성 오류:", error);
-          setMapError("지도를 표시하지 못했습니다. 브라우저 개발자 도구의 Console에서 오류를 확인해주세요.");
-        }
-      }, []);
+// 네이버 지역 검색 API 호출 함수 (백엔드/프록시 /api/naver/local 경유 권장)
+async function fetchNaverLocalFacilities({ query, display = 10, proxyUrl = "/api/naver/local" }) {
+  const url = `${proxyUrl}?query=${encodeURIComponent(query)}&display=${display}&sort=random`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`네이버 지역 검색 요청 실패 (${res.status})`);
+  }
+  const data = await res.json();
+  return Array.isArray(data.items) ? data.items : [];
+}
 
-      const categories = [
-        { id: "전체", label: "전체", icon: "🐾" },
-        { id: "유치원", label: "유치원", icon: "🏫" },
-        { id: "호텔", label: "호텔", icon: "🏨" },
-        { id: "미용실", label: "미용실", icon: "✂️" },
-        { id: "용품점", label: "용품점", icon: "🦴" },
-        { id: "동물병원", label: "동물병원", icon: "🏥" },
-        { id: "동반시설", label: "출입가능시설", icon: "☕" }
-      ];
+function NearbyPage({ userAddress, showToast }) {
+  function stripHtmlTags(str = "") {
+  return str.replace(/<[^>]*>?/gm, "").trim();
+}
 
-      const dogSizes = [
-        { id: "전체", label: "전체 크기" },
-        { id: "소형견", label: "🐕 소형견 (~7kg)" },
-        { id: "중형견", label: "🐕‍🦺 중형견 (7~15kg)" },
-        { id: "대형견", label: "🦮 대형견 (15kg~)" }
-      ];
+function parseNaverCoords(mapx, mapy) {
+  const rawX = Number(mapx);
+  const rawY = Number(mapy);
+  if (!Number.isFinite(rawX) || !Number.isFinite(rawY)) return null;
 
-      const filteredPlaces = NEARBY_PLACES
-        .filter((place) => {
-          const matchCategory = selectedCategory === "전체" || place.category === selectedCategory;
-          const matchSize =
-            selectedCategory !== "유치원" ||
-            selectedDogSize === "전체" ||
-            place.dogSize === selectedDogSize ||
-            place.dogSize === "전체";
-          const matchSearch =
-            !searchQuery.trim() ||
-            place.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            place.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
-          return matchCategory && matchSize && matchSearch;
+  const lng = Math.abs(rawX) > 10000 ? rawX / 1e7 : rawX;
+  const lat = Math.abs(rawY) > 10000 ? rawY / 1e7 : rawY;
+
+  if (lat < 32 || lat > 44 || lng < 123 || lng > 133) return null;
+  return { lat, lng };
+}
+
+async function fetchNaverLocalFacilities({ query, display = 10, proxyUrl }) {
+  const cleanProxy = (proxyUrl || "").trim().replace(/\/+$/, "");
+  if (!cleanProxy) {
+    throw new Error("프록시 URL이 비어 있습니다.");
+  }
+  const url = `${cleanProxy}?query=${encodeURIComponent(query)}&display=${display}&sort=random`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`지역 검색 요청 실패 (${res.status})`);
+  }
+  const data = await res.json();
+  return Array.isArray(data.items) ? data.items : [];
+}
+
+function NearbyPage({ userAddress, showToast }) {
+  const RADIUS_KM = 1.0;
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("전체");
+  const [sortMode, setSortMode] = useState("sentiment"); // "sentiment" | "distance"
+  const [selectedPlaceId, setSelectedPlaceId] = useState("");
+  const [locationStatus, setLocationStatus] = useState("현재 위치 확인 중...");
+  const [regionKeyword, setRegionKeyword] = useState("순천");
+  const [currentCoords, setCurrentCoords] = useState({ lat: 34.9506, lng: 127.4872 });
+
+  // 단독 index.html 테스트용 프록시 URL 설정
+  const [proxyUrl, setProxyUrl] = useState("http://localhost:3000/api/naver/local");
+  const [showProxyBox, setShowProxyBox] = useState(false);
+  const [apiFacilities, setApiFacilities] = useState([]);
+  const [isLoadingApi, setIsLoadingApi] = useState(false);
+  const [apiNotice, setApiNotice] = useState("단독 테스트 모드: 내장 데이터 기준 동작 중 (프록시 연결 시 API 결과 반영)");
+
+  const [mapError, setMapError] = useState("");
+  const mapRef = useRef(null);
+  const mapInstanceRef = useRef(null);
+
+  const categoryTags = [
+    { id: "전체", label: "전체", icon: "🐾", keyword: "반려견 시설" },
+    { id: "유치원", label: "유치원", icon: "🏫", keyword: "애견 유치원" },
+    { id: "호텔", label: "호텔", icon: "🏨", keyword: "애견 호텔" },
+    { id: "반려견용품샵", label: "반려견용품샵", icon: "🦴", keyword: "반려견 용품" },
+    { id: "미용실", label: "미용실", icon: "✂️", keyword: "애견 미용" },
+    { id: "동물병원", label: "동물병원", icon: "🏥", keyword: "동물병원" },
+    { id: "출입가능시설", label: "출입가능시설", icon: "☕", keyword: "애견동반 카페" }
+  ];
+
+  const loadNaverFacilities = async (
+    catId = selectedCategory,
+    customQuery = searchQuery,
+    area = regionKeyword,
+    targetProxy = proxyUrl
+  ) => {
+    const tagObj = categoryTags.find((t) => t.id === catId) || categoryTags[0];
+    const searchTerm = customQuery.trim()
+      ? `${area} ${customQuery.trim()}`
+      : `${area} ${tagObj.keyword}`;
+
+    setIsLoadingApi(true);
+    try {
+      const items = await fetchNaverLocalFacilities({
+        query: searchTerm,
+        display: 10,
+        proxyUrl: targetProxy
+      });
+      const mapped = items
+        .map((item, idx) => {
+          const cleanName = stripHtmlTags(item.title);
+          const coords = parseNaverCoords(item.mapx, item.mapy);
+          if (!coords) return null;
+
+          const stats = buildSentimentStats(cleanName, 4.0);
+          return {
+            id: `naver-${catId}-${idx}-${cleanName}`,
+            name: cleanName,
+            category: catId === "전체" ? (item.category || "출입가능시설") : catId,
+            dogSize: "전체",
+            address: item.roadAddress || item.address || `${area} 인근`,
+            lat: coords.lat,
+            lng: coords.lng,
+            hours: item.telephone ? `문의: ${item.telephone}` : "운영시간 문의 필요",
+            link: item.link || "",
+            tags: [
+              catId === "전체" ? "네이버 지역검색" : catId,
+              item.category ? item.category.split(">").pop().trim() : "공개후기 반영"
+            ],
+            ...stats
+          };
         })
-        .sort((a, b) => {
-          if (sortMode === "distance") {
-            return parseInt(a.distance, 10) - parseInt(b.distance, 10);
-          }
-          return (b.sentimentScore ?? 0) - (a.sentimentScore ?? 0);
-        });
+        .filter(Boolean);
 
-      const activePlace =
-        filteredPlaces.find((p) => p.id === selectedPlaceId) || filteredPlaces[0] || null;
+      setApiFacilities(mapped);
+      if (mapped.length > 0) {
+        setApiNotice(`네이버 지역 검색 API ${mapped.length}건 불러옴 (${searchTerm})`);
+      } else {
+        setApiNotice("API 응답이 비어 있어 내장 시설 데이터로 표시합니다.");
+      }
+    } catch (err) {
+      setApiFacilities([]);
+      setApiNotice("프록시 미연결 상태라 내장 시설 데이터로 표시 중입니다.");
+    } finally {
+      setIsLoadingApi(false);
+    }
+  };
 
-      return (
-        <div className="pb-24 flex flex-col">
-          <div className="px-4 py-2.5 bg-[#03C75A]/10 border-b border-[#03C75A]/20 flex items-center justify-between">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="px-1.5 py-0.5 rounded bg-[#03C75A] text-white text-[10px] font-black shrink-0">
-                NAVER 지도
-              </span>
-              <span className="text-xs font-extrabold text-gray-800 truncate">
-                📍 {userAddress || "서울 강남구 역삼동 123-45"}
-              </span>
-            </div>
-            <span className="text-[10px] font-bold text-[#03C75A] shrink-0 ml-2">반경 1km</span>
+  const requestCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      setLocationStatus(`기본 기준 위치 (${userAddress || "전남 순천시"})`);
+      showToast("브라우저 위치 기능을 지원하지 않아 기본 좌표로 표시합니다.");
+      return;
+    }
+    setLocationStatus("현재 GPS 위치 불러오는 중...");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const nextCoords = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude
+        };
+        setCurrentCoords(nextCoords);
+        setLocationStatus(`GPS 현재 위치 (${nextCoords.lat.toFixed(4)}, ${nextCoords.lng.toFixed(4)})`);
+        if (mapInstanceRef.current && window.naver && window.naver.maps) {
+          mapInstanceRef.current.setCenter(new window.naver.maps.LatLng(nextCoords.lat, nextCoords.lng));
+        }
+        showToast("📍 현재 위치 기준으로 반경 1km 시설을 갱신했습니다!");
+      },
+      () => {
+        setLocationStatus(`기본 기준 위치 (${userAddress || "전남 순천시"})`);
+        showToast("위치 권한이 없어 기본 기준 위치로 반경 1km를 계산합니다.");
+      },
+      { enableHighAccuracy: true, timeout: 7000 }
+    );
+  };
+
+  useEffect(() => {
+    requestCurrentLocation();
+    loadNaverFacilities("전체", "", regionKeyword, proxyUrl);
+  }, []);
+
+  useEffect(() => {
+    loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl);
+  }, [selectedCategory]);
+
+  useEffect(() => {
+    if (window.__naverMapLoadError || !window.naver || !window.naver.maps) {
+      setMapError("네이버 지도 API를 불러오지 못했습니다. 네이버 클라우드 플랫폼의 Maps 설정과 등록된 Web 서비스 URL을 확인해주세요.");
+      return;
+    }
+    if (!mapRef.current) return;
+
+    try {
+      const map = new window.naver.maps.Map(mapRef.current, {
+        center: new window.naver.maps.LatLng(currentCoords.lat, currentCoords.lng),
+        zoom: 15,
+        minZoom: 7,
+        zoomControl: true,
+        zoomControlOptions: {
+          position: window.naver.maps.Position.TOP_RIGHT
+        }
+      });
+      mapInstanceRef.current = map;
+
+      window.setTimeout(() => {
+        if (map && mapRef.current) {
+          window.naver.maps.Event.trigger(map, "resize");
+        }
+      }, 100);
+    } catch (error) {
+      console.error("네이버 지도 생성 오류:", error);
+      setMapError("지도를 표시하지 못했습니다.");
+    }
+  }, [currentCoords.lat, currentCoords.lng]);
+
+  const sourceList = apiFacilities.length > 0 ? apiFacilities : ALL_FACILITIES;
+
+  const nearbyFacilities = sourceList
+    .map((place) => {
+      const distKm = calculateDistanceKm(
+        currentCoords.lat,
+        currentCoords.lng,
+        place.lat,
+        place.lng
+      );
+      return {
+        ...place,
+        distanceKm: distKm,
+        distanceText: formatDistance(distKm)
+      };
+    })
+    .filter((place) => place.distanceKm <= RADIUS_KM)
+    .filter((place) => {
+      const matchCategory =
+        selectedCategory === "전체" ||
+        place.category === selectedCategory ||
+        place.tags.includes(selectedCategory);
+      const matchSearch =
+        !searchQuery.trim() ||
+        place.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        place.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
+      return matchCategory && matchSearch;
+    })
+    .sort((a, b) => {
+      if (sortMode === "distance") {
+        return a.distanceKm - b.distanceKm;
+      }
+      return (b.sentimentScore ?? 0) - (a.sentimentScore ?? 0);
+    });
+
+  const activePlace =
+    nearbyFacilities.find((p) => p.id === selectedPlaceId) || nearbyFacilities[0] || null;
+
+  return (
+    <div className="pb-24 flex flex-col">
+      {/* 현재 위치 & 지역 키워드 바 */}
+      <div className="px-4 py-2.5 bg-[#03C75A]/10 border-b border-[#03C75A]/20 flex items-center justify-between gap-2">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5">
+            <span className="px-1.5 py-0.5 rounded bg-[#03C75A] text-white text-[10px] font-black shrink-0">
+              반경 1km
+            </span>
+            <span className="text-xs font-extrabold text-gray-800 truncate">
+              📍 {locationStatus}
+            </span>
           </div>
-
-          <div className="p-3.5 bg-white border-b border-amber-100 space-y-2.5 sticky top-[56px] z-20 shadow-2xs">
-            <div className="relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="유치원, 동물병원, 애견동반 카페, 키워드 검색..."
-                className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-gray-100 text-xs font-medium text-gray-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#03C75A]/50"
-              />
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                <Icon name="search" className="w-4 h-4" />
-              </div>
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                >
-                  <Icon name="x" className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => {
-                    setSelectedCategory(cat.id);
-                    if (cat.id !== "유치원") setSelectedDogSize("전체");
-                  }}
-                  className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition ${
-                    selectedCategory === cat.id
-                      ? "bg-[#03C75A] text-white shadow-xs"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200/70"
-                  }`}
-                >
-                  <span>{cat.icon}</span>
-                  <span>{cat.label}</span>
-                </button>
-              ))}
-            </div>
-
-            {selectedCategory === "유치원" && (
-              <div className="bg-amber-50 p-2 rounded-2xl border border-amber-200/80 space-y-1.5 animate-fadeIn">
-                <div className="flex items-center justify-between px-1">
-                  <span className="text-[10px] font-extrabold text-amber-900">
-                    ✨ 우리 아이 체급별 맞춤 유치원 필터
-                  </span>
-                  <span className="text-[10px] text-amber-700 font-semibold">소 · 중 · 대형견 구분</span>
-                </div>
-                <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-                  {dogSizes.map((sz) => (
-                    <button
-                      key={sz.id}
-                      onClick={() => setSelectedDogSize(sz.id)}
-                      className={`px-2.5 py-1 rounded-xl text-[11px] font-extrabold shrink-0 transition ${
-                        selectedDogSize === sz.id
-                          ? "bg-amber-500 text-white shadow-2xs"
-                          : "bg-white text-amber-950 border border-amber-200"
-                      }`}
-                    >
-                      {sz.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="relative w-full border-b border-gray-200 bg-gray-100">
-            <div
-              ref={mapRef}
-              id="nearby-naver-map"
-              className="w-full"
-              style={{ width: "100%", height: "350px", minHeight: "350px" }}
-            ></div>
-            {mapError && (
-              <div className="absolute inset-0 flex items-center justify-center p-5 bg-gray-50 text-center">
-                <div className="max-w-sm">
-                  <div className="text-3xl mb-2">🗺️</div>
-                  <p className="text-sm font-bold text-gray-700">지도를 표시할 수 없습니다.</p>
-                  <p className="text-xs text-gray-500 mt-2 leading-relaxed">{mapError}</p>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xs font-extrabold text-gray-800">
-                주변 반려견 시설 <span className="text-[#03C75A]">{filteredPlaces.length}곳</span>
-              </h3>
-              <button
-                type="button"
-                onClick={() => setSortMode((prev) => (prev === "sentiment" ? "distance" : "sentiment"))}
-                className="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full"
-              >
-                {sortMode === "sentiment" ? "⭐ 감성 리뷰점수순" : "📍 거리순"}
-              </button>
-            </div>
-
-            {filteredPlaces.length === 0 ? (
-              <div className="bg-white rounded-2xl p-8 text-center text-xs text-gray-400 border border-gray-100">
-                조건에 맞는 주변 시설이 없습니다. 다른 필터나 검색어를 선택해보세요!
-              </div>
-            ) : (
-              filteredPlaces.map((place, rankIdx) => {
-                const isSelected = activePlace && activePlace.id === place.id;
-                return (
-                  <div
-                    key={place.id}
-                    onClick={() => setSelectedPlaceId(place.id)}
-                    className={`bg-white p-4 rounded-2xl border transition cursor-pointer space-y-2 ${
-                      isSelected
-                        ? "border-[#03C75A] ring-2 ring-[#03C75A]/15 shadow-sm"
-                        : "border-gray-100 shadow-2xs hover:border-gray-300"
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-gray-900 text-white">
-                            #{rankIdx + 1}
-                          </span>
-                          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#03C75A]/10 text-[#029E47]">
-                            {place.category}
-                          </span>
-                          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-100 text-amber-950">
-                            감성 {place.sentimentScore.toFixed(2)}점 · {place.sentimentLabel}
-                          </span>
-                          {place.dogSize && (
-                            <span
-                              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
-                                place.dogSize === "대형견"
-                                  ? "bg-amber-100 text-amber-900"
-                                  : place.dogSize === "중형견"
-                                  ? "bg-sky-100 text-sky-900"
-                                  : "bg-rose-100 text-rose-800"
-                              }`}
-                            >
-                              🐾 {place.dogSize}
-                            </span>
-                          )}
-                        </div>
-                        <h4 className="text-sm font-extrabold text-gray-900 mt-1">{place.name}</h4>
-                      </div>
-                      <span className="text-xs font-extrabold text-[#03C75A] bg-[#03C75A]/10 px-2.5 py-1 rounded-xl shrink-0">
-                        {place.distance}
-                      </span>
-                    </div>
-
-                    <p className="text-[11px] text-gray-500">{place.address}</p>
-                    <p className="text-[11px] text-gray-600 font-medium">🕒 영업시간: {place.hours}</p>
-
-                    {place.sentimentReviews && place.sentimentReviews.length > 0 && (
-                      <div className="bg-amber-50/70 rounded-xl p-2.5 space-y-1 border border-amber-100">
-                        <div className="text-[10px] font-extrabold text-amber-900">
-                          분석 후기 ({place.sentimentReviewCount}건)
-                        </div>
-                        {place.sentimentReviews.slice(0, 2).map((rev, rIdx) => (
-                          <p key={rIdx} className="text-[11px] text-gray-700 truncate">
-                            • [{rev.sentiment}/{rev.score}점] {rev.text}
-                          </p>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="flex gap-1.5 flex-wrap pt-0.5">
-                      {place.tags.map((tag, idx) => (
-                        <span
-                          key={idx}
-                          className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md font-medium"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })
-            )}
+          <div className="mt-1 flex items-center gap-1.5 flex-wrap">
+            <span className="text-[10px] text-gray-500 font-bold">지역:</span>
+            <input
+              type="text"
+              value={regionKeyword}
+              onChange={(e) => setRegionKeyword(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl);
+              }}
+              placeholder="예: 순천"
+              className="px-2 py-0.5 rounded-md bg-white border border-[#03C75A]/30 text-[11px] font-bold text-gray-800 w-20 focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl)}
+              className="px-2 py-0.5 rounded-md bg-gray-900 text-white text-[10px] font-bold"
+            >
+              API 조회
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowProxyBox((prev) => !prev)}
+              className="px-2 py-0.5 rounded-md bg-white border border-gray-300 text-gray-700 text-[10px] font-bold"
+            >
+              프록시 설정
+            </button>
           </div>
         </div>
-      );
-    }
+        <button
+          type="button"
+          onClick={requestCurrentLocation}
+          className="text-[11px] font-extrabold text-[#029E47] bg-white px-2.5 py-1 rounded-xl border border-[#03C75A]/30 shrink-0"
+        >
+          위치 갱신
+        </button>
+      </div>
+
+      {showProxyBox && (
+        <div className="px-4 py-2.5 bg-amber-50 border-b border-amber-200 space-y-1.5">
+          <label className="text-[10px] font-extrabold text-amber-950 block">
+            네이버 지역 검색 프록시 엔드포인트 (단독 테스트용)
+          </label>
+          <div className="flex gap-1.5">
+            <input
+              type="text"
+              value={proxyUrl}
+              onChange={(e) => setProxyUrl(e.target.value)}
+              placeholder="http://localhost:3000/api/naver/local"
+              className="flex-1 px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-[11px] focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl)}
+              className="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-[11px] font-bold shrink-0"
+            >
+              적용
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 검색창 & 태그 필터 */}
+      <div className="p-3.5 bg-white border-b border-amber-100 space-y-2.5 sticky top-[56px] z-20 shadow-2xs">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            loadNaverFacilities(selectedCategory, searchQuery, regionKeyword, proxyUrl);
+          }}
+          className="relative"
+        >
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="유치원, 호텔, 반려견용품샵 검색 후 Enter..."
+            className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-gray-100 text-xs font-medium text-gray-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#03C75A]/50"
+          />
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+            <Icon name="search" className="w-4 h-4" />
+          </div>
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+            >
+              <Icon name="x" className="w-4 h-4" />
+            </button>
+          )}
+        </form>
+
+        <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          {categoryTags.map((tag) => (
+            <button
+              key={tag.id}
+              type="button"
+              onClick={() => setSelectedCategory(tag.id)}
+              className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition ${
+                selectedCategory === tag.id
+                  ? "bg-[#03C75A] text-white shadow-xs"
+                  : "bg-gray-100 text-gray-700 hover:bg-gray-200/70"
+              }`}
+            >
+              <span>{tag.icon}</span>
+              <span>{tag.label}</span>
+            </button>
+          ))}
+        </div>
+
+        {isLoadingApi && (
+          <p className="text-[11px] font-bold text-[#029E47]">
+            🔄 네이버 지역 검색 API 조회 중...
+          </p>
+        )}
+        {apiNotice && (
+          <p className="text-[11px] font-medium text-amber-900 bg-amber-50 px-2.5 py-1.5 rounded-xl">
+            {apiNotice}
+          </p>
+        )}
+      </div>
+
+      {/* 네이버 지도 영역 */}
+      <div className="relative w-full border-b border-gray-200 bg-gray-100">
+        <div
+          ref={mapRef}
+          id="nearby-naver-map"
+          className="w-full"
+          style={{ width: "100%", height: "300px", minHeight: "300px" }}
+        ></div>
+        {mapError && (
+          <div className="absolute inset-0 flex items-center justify-center p-5 bg-gray-50 text-center">
+            <div className="max-w-sm">
+              <div className="text-3xl mb-2">🗺️</div>
+              <p className="text-sm font-bold text-gray-700">지도를 표시할 수 없습니다.</p>
+              <p className="text-xs text-gray-500 mt-1">{mapError}</p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 감성 리뷰점수순 정렬 리스트 */}
+      <div className="p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-extrabold text-gray-800">
+            반경 1km 시설 <span className="text-[#03C75A]">{nearbyFacilities.length}곳</span>
+          </h3>
+          <button
+            type="button"
+            onClick={() => setSortMode((prev) => (prev === "sentiment" ? "distance" : "sentiment"))}
+            className="text-[11px] font-bold text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full"
+          >
+            {sortMode === "sentiment" ? "⭐ 감성 리뷰점수순" : "📍 거리순"}
+          </button>
+        </div>
+
+        {nearbyFacilities.length === 0 ? (
+          <div className="bg-white rounded-2xl p-8 text-center text-xs text-gray-400 border border-gray-100">
+            현재 위치 반경 1km 내에 선택한 태그와 일치하는 시설이 없습니다.
+          </div>
+        ) : (
+          nearbyFacilities.map((place, idx) => {
+            const isSelected = activePlace && activePlace.id === place.id;
+            return (
+              <div
+                key={place.id}
+                onClick={() => setSelectedPlaceId(place.id)}
+                className={`bg-white p-4 rounded-2xl border transition cursor-pointer space-y-2 ${
+                  isSelected
+                    ? "border-[#03C75A] ring-2 ring-[#03C75A]/15 shadow-sm"
+                    : "border-gray-100 shadow-2xs hover:border-gray-300"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-gray-900 text-white">
+                        #{idx + 1}
+                      </span>
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#03C75A]/10 text-[#029E47]">
+                        {place.category}
+                      </span>
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-100 text-amber-950">
+                        감성 {place.sentimentScore.toFixed(2)}점 · {place.sentimentLabel}
+                      </span>
+                    </div>
+                    <h4 className="text-sm font-extrabold text-gray-900 mt-1">{place.name}</h4>
+                  </div>
+                  <span className="text-xs font-extrabold text-[#03C75A] bg-[#03C75A]/10 px-2.5 py-1 rounded-xl shrink-0">
+                    {place.distanceText}
+                  </span>
+                </div>
+
+                <p className="text-[11px] text-gray-500">{place.address}</p>
+                <p className="text-[11px] text-gray-600 font-medium">🕒 {place.hours}</p>
+
+                {place.reviews && place.reviews.length > 0 && (
+                  <div className="bg-amber-50/70 rounded-xl p-2.5 space-y-1 border border-amber-100">
+                    <div className="text-[10px] font-extrabold text-amber-900">
+                      공개 후기 감성분석 ({place.reviewCount}건)
+                    </div>
+                    {place.reviews.map((rev, rIdx) => (
+                      <p key={rIdx} className="text-[11px] text-gray-700 truncate">
+                        • [{rev.sentiment}/{rev.score}점] {rev.text}
+                      </p>
+                    ))}
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <div className="flex gap-1.5 flex-wrap">
+                    {place.tags.map((t, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md font-medium"
+                      >
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+                  {place.link && (
+                    <a
+                      href={place.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-[10px] font-bold text-[#029E47] underline shrink-0"
+                    >
+                      상세보기
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
+}
+
+  }
 
     // --- 페이지 3: 공지사항 페이지 ---
     function NoticePage({ role, notices, onAddNotice, showToast }) {
