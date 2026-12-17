@@ -1,0 +1,142 @@
+/* pages/AuthPage.jsx */
+
+.auth-page {
+  @apply p-5 pb-24 space-y-5;
+}
+
+.auth-hero {
+  @apply bg-gradient-to-br from-amber-400 to-amber-500 rounded-3xl p-5 text-amber-950 shadow-md;
+}
+
+.auth-row-between {
+  @apply flex items-center justify-between;
+}
+
+.auth-hero-badge {
+  @apply text-[11px] font-extrabold bg-white/40 px-2.5 py-0.5 rounded-full;
+}
+
+.auth-hero-status {
+  @apply text-xs font-bold;
+}
+
+.auth-hero-name {
+  @apply text-lg font-extrabold mt-2;
+}
+
+.auth-hero-sub {
+  @apply text-xs opacity-90 mt-0.5;
+}
+
+.auth-address-box {
+  @apply mt-3 bg-white/90 rounded-2xl p-3 text-xs space-y-1;
+}
+
+.auth-address-title {
+  @apply font-extrabold text-amber-950;
+}
+
+.auth-address-tag {
+  @apply text-[10px] font-bold text-[#03C75A] bg-[#03C75A]/10 px-2 py-0.5 rounded-full;
+}
+
+.auth-address-text {
+  @apply text-gray-800 font-semibold;
+}
+
+.auth-panel {
+  @apply bg-white rounded-3xl p-5 border border-amber-100 space-y-4;
+}
+
+.auth-mode-tabs {
+  @apply grid grid-cols-2 bg-gray-100 p-1 rounded-2xl;
+}
+
+.auth-mode-tab {
+  @apply py-2 rounded-xl text-xs font-extrabold transition;
+}
+
+.auth-role-label {
+  @apply text-xs font-extrabold text-gray-700 block mb-1.5;
+}
+
+.auth-two-columns {
+  @apply grid grid-cols-2 gap-2.5;
+}
+
+.auth-role-card {
+  @apply p-3 rounded-2xl border-2 text-left transition;
+}
+
+.auth-role-emoji {
+  @apply text-xl;
+}
+
+.auth-role-name {
+  @apply text-xs font-extrabold text-gray-900 mt-1;
+}
+
+.auth-role-desc {
+  @apply text-[10px] text-gray-500;
+}
+
+.auth-write-form {
+  @apply space-y-3;
+}
+
+.auth-field-label {
+  @apply text-[11px] font-bold text-gray-600 block mb-1;
+}
+
+.auth-input {
+  @apply w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-amber-400;
+}
+
+.auth-address-group {
+  @apply bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200/80 space-y-2;
+}
+
+.auth-address-label {
+  @apply text-[11px] font-extrabold text-emerald-950;
+}
+
+.auth-address-hint {
+  @apply text-[10px] font-bold text-emerald-700;
+}
+
+.auth-tag-row {
+  @apply flex gap-1.5;
+}
+
+.auth-address-input {
+  @apply flex-1 px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-bold text-gray-800 focus:outline-none;
+}
+
+.auth-address-button {
+  @apply px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shrink-0 transition;
+}
+
+.auth-detail-input {
+  @apply w-full px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs text-gray-700 focus:outline-none;
+}
+
+.auth-submit {
+  @apply w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs shadow-md transition;
+}
+
+/* 상태에 따라 바뀌는 스타일 */
+.auth-is-active.auth-is-active {
+  @apply bg-white text-gray-900;
+}
+
+.auth-is-idle.auth-is-idle {
+  @apply text-gray-500;
+}
+
+.auth-is-picked.auth-is-picked {
+  @apply border-amber-500 bg-amber-50;
+}
+
+.auth-is-unpicked.auth-is-unpicked {
+  @apply border-gray-200 bg-white;
+}
