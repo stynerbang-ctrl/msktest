@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- 네이버 지도 API -->
+  <script
+    type="text/javascript"
+    src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=sp346p2qlm">
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>멍멍다이어리 - 반려견 유치원 & 커뮤니티 플랫폼</title>
@@ -1963,6 +1968,21 @@
       const [selectedCategory, setSelectedCategory] = useState("전체");
       const [selectedDogSize, setSelectedDogSize] = useState("전체"); // 전체 | 소형견 | 중형견 | 대형견
       const [selectedPlaceId, setSelectedPlaceId] = useState("pl1");
+      const mapRef = useRef(null); // 지도 영역 참조할 변수
+      useEffect(() => {
+  // 네이버 지도 API가 정상적으로 불러와졌는지 확인
+  if (!window.naver || !mapRef.current) {
+    console.error("네이버 지도 API를 불러오지 못했습니다.");
+    return;
+  }
+
+  // 지도 생성
+  const map = new window.naver.maps.Map(mapRef.current, {
+    center: new window.naver.maps.LatLng(34.9506, 127.4872),
+    zoom: 14
+  });
+
+}, []);
 
       const categories = [
         { id: "전체", label: "전체", icon: "🐾" },
@@ -2086,28 +2106,13 @@
           </div>
 
           {/* 네이버 지도 시뮬레이션 뷰포트 */}
-          <div className="relative w-full h-[270px] bg-[#E9F2E6] overflow-hidden border-b border-gray-200 select-none">
-            {/* 네이버 지도 스타일 도로/블록/하천 배경 SVG */}
-            <svg viewBox="0 0 400 270" className="w-full h-full">
-              <rect width="400" height="270" fill="#F2F4F1" />
-              {/* 공원 녹지 */}
-              <path d="M20 20 Q90 15 110 70 Q70 110 15 95 Z" fill="#D5ECCB" />
-              <path d="M290 160 Q360 150 385 220 Q330 255 275 225 Z" fill="#D5ECCB" />
-              {/* 하천 */}
-              <path d="M0 225 Q140 205 260 245 T400 235 L400 270 L0 270 Z" fill="#CBE4F9" />
-              {/* 주요 도로망 */}
-              <path d="M0 95 L400 115" stroke="#FFFFFF" strokeWidth="12" />
-              <path d="M0 95 L400 115" stroke="#FCD34D" strokeWidth="2" strokeDasharray="6 4" />
-              <path d="M185 0 L205 270" stroke="#FFFFFF" strokeWidth="14" />
-              <path d="M75 0 L115 270" stroke="#FFFFFF" strokeWidth="8" />
-              <path d="M300 0 L285 270" stroke="#FFFFFF" strokeWidth="8" />
-              <path d="M0 175 L400 160" stroke="#FFFFFF" strokeWidth="8" />
-              {/* 도로명 라벨 */}
-              <text x="120" y="92" fontSize="9" fill="#8B95A1" fontWeight="bold">역삼로</text>
-              <text x="212" y="55" fontSize="9" fill="#8B95A1" fontWeight="bold">언주로</text>
-              <text x="38" y="62" fontSize="9" fill="#4D8B31" fontWeight="bold">도곡근린공원</text>
-            </svg>
-
+          {/* 실제 네이버 지도 영역 */}
+          <div
+            ref={mapRef}
+            className="w-full h-[350px] border-b border-gray-200"
+            style={{ width: "100%" }}
+          ></div>
+          
             {/* 내 집(회원가입 주소) 중심 핀 */}
             <div
               style={{ left: "50%", top: "48%" }}
