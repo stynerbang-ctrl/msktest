@@ -2066,6 +2066,8 @@
 
     // --- 페이지 2: 내 주변 (감성분석 리뷰 평균 점수 순 기본 정렬) ---
     function NearbyPage({ userAddress, showToast }) {
+      const [proxyUrl, setProxyUrl] = useState("/api/naver/local");
+
       // HTML 태그 제거 유틸
 function stripHtmlTags(str = "") {
   return str.replace(/<[^>]*>?/gm, "").trim();
