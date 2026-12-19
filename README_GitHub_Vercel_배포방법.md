@@ -1,4 +1,4 @@
-# 멍멍다이어리 (Vercel 루트 구조 + MySQL)
+# 멍세권 (Vercel 루트 구조 + MySQL)
 
 Vercel 배포 시 `index.html`, `package.json`, `vite.config.js`가 **저장소 루트(최상위)**에 있어야 바로 인식됩니다. 이 프로젝트는 그 구조로 재정리되어 있습니다.
 
