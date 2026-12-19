@@ -66,6 +66,31 @@ function reverseGeocode(naver, point) {
   });
 }
 
+// NAVER API HUB 문서상 mapx=경도, mapy=위도(WGS84)입니다.
+// 다만 응답값에 소수점이 빠진 정수 형태가 들어오는 경우를 대비해
+// 정상적인 경위도 범위인지 검사하고, 1e7 배율 후보를 확인합니다.
+function normalizePlaceCoordinates(mapx, mapy) {
+  const rawLng = Number(String(mapx ?? '').replace(/,/g, '').trim());
+  const rawLat = Number(String(mapy ?? '').replace(/,/g, '').trim());
+
+  if (!Number.isFinite(rawLng) || !Number.isFinite(rawLat)) return null;
+
+  // 정상적인 WGS84 좌표라면 변환하지 않습니다.
+  if (rawLng >= 124 && rawLng <= 132 && rawLat >= 33 && rawLat <= 39) {
+    return { lat: rawLat, lng: rawLng };
+  }
+
+  // 소수점이 생략되어 1271234567 / 349876543처럼 전달된 경우를 보정합니다.
+  const scaledLng = rawLng / 10000000;
+  const scaledLat = rawLat / 10000000;
+  if (scaledLng >= 124 && scaledLng <= 132 && scaledLat >= 33 && scaledLat <= 39) {
+    return { lat: scaledLat, lng: scaledLng };
+  }
+
+  // 한국 내 반려동물 시설 검색이므로 한국 좌표 범위를 벗어난 결과는 제외합니다.
+  return null;
+}
+
 function distanceInMeters(from, to) {
   const rad = (value) => value * Math.PI / 180;
   const earthRadius = 6371000;
@@ -126,9 +151,16 @@ export default function MyNearby({ userAddress, showToast }) {
       const collected = [];
       responses.forEach(({ category: item, items }) => {
         items.forEach((place) => {
-          const lat = Number(place.mapy);
-          const lng = Number(place.mapx);
-          if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat === 0 || lng === 0) return;
+          const coordinates = normalizePlaceCoordinates(place.mapx, place.mapy);
+          if (!coordinates) {
+            console.warn('[내 주변] 좌표 형식을 확인할 수 없어 제외한 시설:', {
+              title: place.title,
+              mapx: place.mapx,
+              mapy: place.mapy
+            });
+            return;
+          }
+          const { lat, lng } = coordinates;
           const title = cleanTitle(place.title);
           const address = place.roadAddress || place.address || '';
           const duplicate = collected.some((saved) => saved.title === title && saved.address === address);
