@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { loadNaverMaps, getCurrentPosition, reverseGeocode, normalizePlaceCoordinates, distanceInMeters, formatDistance, cleanTitle } from '../lib/naverPlaces';
 
 const CATEGORIES = [
   { id: 'all', label: '전체', query: '' },
@@ -8,106 +9,6 @@ const CATEGORIES = [
   { id: 'shop', label: '반려동물 용품샵', query: '반려동물 용품', keywords: ['용품', '펫샵', '애견용품', '반려동물용품'] },
   { id: 'hospital', label: '동물병원', query: '동물병원', keywords: ['동물병원', '동물의료', '수의'] }
 ];
-
-function loadNaverMaps() {
-  if (window.naver?.maps) return Promise.resolve(window.naver);
-  if (window.__naverMapsLoading) return window.__naverMapsLoading;
-
-  const keyId = import.meta.env.VITE_NAVER_MAP_KEY_ID;
-  if (!keyId) return Promise.reject(new Error('VITE_NAVER_MAP_KEY_ID 환경 변수가 없습니다.'));
-
-  window.__naverMapsLoading = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(keyId)}&submodules=geocoder`;
-    script.async = true;
-    script.onload = () => window.naver?.maps ? resolve(window.naver) : reject(new Error('네이버 지도 SDK를 불러오지 못했습니다.'));
-    script.onerror = () => reject(new Error('네이버 지도 SDK 로드에 실패했습니다. Client ID와 등록된 Web service URL을 확인해 주세요.'));
-    document.head.appendChild(script);
-  });
-  return window.__naverMapsLoading;
-}
-
-function getCurrentPosition() {
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) {
-      reject(new Error('이 브라우저에서는 현재 위치 기능을 지원하지 않습니다.'));
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (position) => resolve({ lat: position.coords.latitude, lng: position.coords.longitude }),
-      (error) => {
-        const messages = {
-          1: '위치 권한이 거부되었습니다. 브라우저 주소창에서 위치 권한을 허용해 주세요.',
-          2: '현재 위치를 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.',
-          3: '위치 확인 시간이 초과되었습니다. 다시 시도해 주세요.'
-        };
-        reject(new Error(messages[error.code] || '현재 위치를 가져오지 못했습니다.'));
-      },
-      { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
-    );
-  });
-}
-
-function reverseGeocode(naver, point) {
-  return new Promise((resolve) => {
-    naver.maps.Service.reverseGeocode(
-      { coords: new naver.maps.LatLng(point.lat, point.lng) },
-      (status, response) => {
-        if (status !== naver.maps.Service.Status.OK) {
-          resolve('');
-          return;
-        }
-        const region = response?.v2?.results?.find((item) => item.name === 'legalcode')?.region;
-        const city = region?.area1?.name || '';
-        const district = region?.area2?.name || '';
-        resolve(`${city} ${district}`.trim());
-      }
-    );
-  });
-}
-
-// NAVER API HUB 문서상 mapx=경도, mapy=위도(WGS84)입니다.
-// 다만 응답값에 소수점이 빠진 정수 형태가 들어오는 경우를 대비해
-// 정상적인 경위도 범위인지 검사하고, 1e7 배율 후보를 확인합니다.
-function normalizePlaceCoordinates(mapx, mapy) {
-  const rawLng = Number(String(mapx ?? '').replace(/,/g, '').trim());
-  const rawLat = Number(String(mapy ?? '').replace(/,/g, '').trim());
-
-  if (!Number.isFinite(rawLng) || !Number.isFinite(rawLat)) return null;
-
-  // 정상적인 WGS84 좌표라면 변환하지 않습니다.
-  if (rawLng >= 124 && rawLng <= 132 && rawLat >= 33 && rawLat <= 39) {
-    return { lat: rawLat, lng: rawLng };
-  }
-
-  // 소수점이 생략되어 1271234567 / 349876543처럼 전달된 경우를 보정합니다.
-  const scaledLng = rawLng / 10000000;
-  const scaledLat = rawLat / 10000000;
-  if (scaledLng >= 124 && scaledLng <= 132 && scaledLat >= 33 && scaledLat <= 39) {
-    return { lat: scaledLat, lng: scaledLng };
-  }
-
-  // 한국 내 반려동물 시설 검색이므로 한국 좌표 범위를 벗어난 결과는 제외합니다.
-  return null;
-}
-
-function distanceInMeters(from, to) {
-  const rad = (value) => value * Math.PI / 180;
-  const earthRadius = 6371000;
-  const dLat = rad(to.lat - from.lat);
-  const dLng = rad(to.lng - from.lng);
-  const a = Math.sin(dLat / 2) ** 2 +
-    Math.cos(rad(from.lat)) * Math.cos(rad(to.lat)) * Math.sin(dLng / 2) ** 2;
-  return Math.round(earthRadius * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-}
-
-function formatDistance(distance) {
-  return distance < 1000 ? `${distance}m` : `${(distance / 1000).toFixed(1)}km`;
-}
-
-function cleanTitle(title = '') {
-  return title.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-}
 
 export default function MyNearby({ userAddress, showToast }) {
   const mapElement = useRef(null);

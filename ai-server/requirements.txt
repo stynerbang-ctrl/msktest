@@ -1,0 +1,10 @@
+# 웹 서버
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+# MySQL 연결
+pymysql==1.1.1
+# Cloudflare R2 (S3 방식)
+boto3==1.35.90
+# 사진 열기
+pillow==11.0.0
+# 모델이 쓰는 라이브러리는 아래에 추가하세요. (예: torch, torchvision, ultralytics, tensorflow 등)

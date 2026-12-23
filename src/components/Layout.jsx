@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import Icon from './Icon';
 
-export default function Layout({ children, role, toggleQuickRole, toastMsg }) {
+export default function Layout({ children, role, loggedIn, toastMsg }) {
   const navigate = useNavigate();
 
   return (
@@ -16,7 +16,7 @@ export default function Layout({ children, role, toggleQuickRole, toastMsg }) {
             </div>
             <div>
               <h1 className="text-sm font-black text-amber-950 tracking-tight leading-none">
-                멍멍다이어리
+                멍세권
               </h1>
               <span className="text-[10px] font-semibold text-amber-600">
                 반려견 유치원 &amp; 육아 커뮤니티
@@ -24,16 +24,23 @@ export default function Layout({ children, role, toggleQuickRole, toastMsg }) {
             </div>
           </div>
 
-          <button
-            onClick={toggleQuickRole}
-            title="클릭하여 보호자/선생님 권한 전환"
-            className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold flex items-center gap-1 transition shadow-2xs ${
-              role === 'teacher' ? 'bg-amber-900 text-amber-100' : 'bg-amber-100 text-amber-900'
-            }`}
-          >
-            <span>{role === 'teacher' ? '👩‍🏫 선생님' : '🐶 보호자'}</span>
-            <span className="text-[9px] opacity-75">전환</span>
-          </button>
+          {/* 로그인하면 회원 유형만 표시, 로그인 전에는 로그인 버튼 */}
+          {loggedIn ? (
+            <span
+              className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold shadow-2xs ${
+                role === 'teacher' ? 'bg-amber-900 text-amber-100' : 'bg-amber-100 text-amber-900'
+              }`}
+            >
+              {role === 'teacher' ? '선생님' : '보호자'}
+            </span>
+          ) : (
+            <button
+              onClick={() => navigate('/login')}
+              className="px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-amber-500 text-white shadow-2xs"
+            >
+              로그인
+            </button>
+          )}
         </header>
 
         {/* 메인 컨텐츠 */}
