@@ -1,23 +1,21 @@
-/* 첫 진입 인트로: 발자국 → 핀 착지 → 시설 이름표 → 로고 글자 → 원형으로 닫힘 */
+/* 첫 진입 인트로 (3초)
+   0.0s 발자국 → 0.8s 가운데 큰 발바닥 → 1.15s 핀 → 1.5s 가로형 로고 → 2.6s 위로 걷힘 */
 .intro {
   position: fixed;
   inset: 0;
   z-index: 100;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
   overflow: hidden;
-  text-align: center;
   background: #FFFBF2;
-  clip-path: circle(150% at 50% 42%);
-  transition: clip-path .8s cubic-bezier(.7, 0, .2, 1);
+  transition: transform .4s cubic-bezier(.6, 0, .3, 1);
 }
-.intro--done { clip-path: circle(0 at 50% 42%); pointer-events: none; }
+.intro--done { transform: translateY(-100%); pointer-events: none; }
 
 .intro__skip {
   position: absolute;
+  z-index: 1;
   top: calc(8px + env(safe-area-inset-top));
   right: 8px;
   min-height: 44px;
@@ -28,57 +26,52 @@
   border: 0;
   cursor: pointer;
 }
-.intro__stage { position: relative; flex: none; width: min(340px, 90vw); height: 260px; }
-.intro__stage > * { position: absolute; }
-.intro__ring {
-  left: 50%;
-  top: 190px;
-  width: 300px;
-  height: 100px;
-  margin: -50px 0 0 -150px;
-  border: 2px solid #F5B820;
-  border-radius: 50%;
-  opacity: 0;
-  animation: intro-ring 1.8s ease-out 1.5s 2;
-}
-.intro__paw { width: 26px; height: 26px; fill: #C98A2B; opacity: 0; animation: intro-step .35s ease-out forwards; }
-.intro__pin {
-  left: 50%;
-  top: 36px;
-  width: 120px;
-  height: auto;
-  margin-left: -60px;
-  transform-origin: 50% 100%;
-  animation: intro-drop .9s cubic-bezier(.3, .7, .4, 1) .9s both;
-}
-.intro__spot {
-  padding: 5px 11px;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-  color: #3B200C;
-  background: #fff;
-  border: 1.5px solid #F5B820;
-  border-radius: 20px;
-  animation: intro-pop .45s cubic-bezier(.3, 1.7, .5, 1) both;
-}
-.intro__name { display: flex; gap: 3px; margin-top: 14px; color: #3B200C; }
-.intro__name svg { width: auto; height: 50px; fill: currentColor; animation: intro-hop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
-.intro__tagline { margin-top: 14px; font-size: 16px; font-weight: 700; color: #A3520A; animation: intro-fade .6s 2.7s both; }
 
-@keyframes intro-step { to { opacity: .8; } }
-@keyframes intro-drop {
-  0% { opacity: 0; transform: translateY(-160px); }
-  55% { opacity: 1; transform: translateY(0) scale(1.15, .82); }
-  75% { transform: translateY(-18px) scale(.95, 1.06); }
-  100% { transform: none; }
+/* 발자국 */
+.intro__steps { position: absolute; left: 50%; top: 50%; }
+.intro__steps svg {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  max-width: none;
+  margin: -19px 0 0 -19px;
+  fill: #C98A2B;
+  animation: intro-stamp .2s ease-out both, intro-out .3s ease-in forwards;
 }
-@keyframes intro-ring { 0% { opacity: .9; transform: scale(.1); } 100% { opacity: 0; transform: scale(1.15); } }
-@keyframes intro-pop { from { opacity: 0; transform: scale(0); } }
-@keyframes intro-hop { from { opacity: 0; transform: translateY(24px); } }
-@keyframes intro-fade { from { opacity: 0; } }
+
+/* 로고: 글자 폭(208) + 간격(14)의 절반만큼 핀을 옮겨 가운데에서 시작 */
+.intro__logo { position: relative; display: flex; align-items: center; gap: 14px; }
+.intro__pin {
+  flex: none;
+  width: 76px;
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 38%;
+  animation: intro-settle .4s cubic-bezier(.5, 0, .2, 1) 1.5s both;
+}
+.intro__pin > * { transform-box: fill-box; transform-origin: center; }
+.intro__pin > path { transform-origin: 50% 38%; animation: intro-grow .4s cubic-bezier(.3, 1.6, .5, 1) 1.15s both; }
+.intro__pin > circle { animation: intro-grow .4s cubic-bezier(.3, 1.5, .5, 1) 1.22s both; }
+.intro__pin > g { animation: intro-paw .35s cubic-bezier(.3, 0, .3, 1) .8s both, intro-fit .3s ease-out 1.15s forwards; }
+
+.intro__text { width: 208px; animation: intro-reveal .4s cubic-bezier(.2, .7, .2, 1) 1.8s both; }
+.intro__name { display: block; width: auto; height: 38px; color: #3B200C; }
+.intro__text p { margin: 9px 0 0; font-size: 14px; line-height: 1.3; font-weight: 700; white-space: nowrap; color: #A3520A; }
+
+@keyframes intro-stamp { from { opacity: 0; transform: scale(1.7); } to { opacity: .85; transform: none; } }
+@keyframes intro-out { to { opacity: 0; } }
+@keyframes intro-paw {
+  0% { opacity: 0; transform: scale(3.4); }
+  55% { opacity: 1; transform: scale(1.25, 1.1); }
+  78% { transform: scale(1.5); }
+  100% { transform: scale(1.4); }
+}
+@keyframes intro-fit { from { transform: scale(1.4); } to { transform: none; } }
+@keyframes intro-grow { from { opacity: 0; transform: scale(0); } 30% { opacity: 1; } }
+@keyframes intro-settle { from { transform: translateX(111px) scale(1.6); } }
+@keyframes intro-reveal { from { opacity: 0; transform: translateX(-10px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro, .intro * { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
-  .intro__ring { display: none; }
+  .intro, .intro * { animation: none !important; transition: none !important; }
+  .intro__steps { display: none; }
 }
