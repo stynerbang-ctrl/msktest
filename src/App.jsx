@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
+import Intro, { shouldShowIntro } from './components/Intro';
 import MyKindergarten from './pages/MyKindergarten';
 import MyNearby from './pages/MyNearby';
 import Community from './pages/Community';
@@ -36,6 +37,8 @@ export default function App() {
   const [role, setRole] = useState('owner'); // owner | teacher
   const [toastMsg, setToastMsg] = useState('');
   const [userInfo, setUserInfo] = useState(GUEST);
+  const [showIntro, setShowIntro] = useState(shouldShowIntro); // 첫 진입 인트로
+  const finishIntro = useCallback(() => setShowIntro(false), []);
 
   // 새로고침해도 로그인 유지: 저장된 토큰으로 내 정보 다시 불러오기
   useEffect(() => {
@@ -77,35 +80,41 @@ export default function App() {
   };
 
   return (
-    <Layout role={role} loggedIn={userInfo.loggedIn} toastMsg={toastMsg}>
-      <Routes>
-        <Route path="/" element={<Navigate to="/kindergarten" replace />} />
-        <Route
-          path="/kindergarten"
-          element={<MyKindergarten role={role} userInfo={userInfo} showToast={showToast} />}
-        />
-        <Route
-          path="/nearby"
-          element={<MyNearby userAddress={userInfo.address} showToast={showToast} />}
-        />
-        <Route
-          path="/community"
-          element={<Community role={role} userInfo={userInfo} showToast={showToast} />}
-        />
-        <Route
-          path="/login"
-          element={
-            <Login
-              userInfo={userInfo}
-              onLogin={handleLogin}
-              onLogout={handleLogout}
-              onUserUpdated={handleUserUpdated}
-              onWithdrawn={handleWithdrawn}
-              showToast={showToast}
+    <>
+      {showIntro && <Intro onFinish={finishIntro} />}
+      {/* 인트로가 떠 있는 동안에는 뒤 화면이 눌리거나 포커스되지 않게 합니다 */}
+      <div inert={showIntro ? '' : undefined}>
+        <Layout role={role} loggedIn={userInfo.loggedIn} toastMsg={toastMsg}>
+          <Routes>
+            <Route path="/" element={<Navigate to="/kindergarten" replace />} />
+            <Route
+              path="/kindergarten"
+              element={<MyKindergarten role={role} userInfo={userInfo} showToast={showToast} />}
             />
-          }
-        />
-      </Routes>
-    </Layout>
+            <Route
+              path="/nearby"
+              element={<MyNearby userAddress={userInfo.address} showToast={showToast} />}
+            />
+            <Route
+              path="/community"
+              element={<Community role={role} userInfo={userInfo} showToast={showToast} />}
+            />
+            <Route
+              path="/login"
+              element={
+                <Login
+                  userInfo={userInfo}
+                  onLogin={handleLogin}
+                  onLogout={handleLogout}
+                  onUserUpdated={handleUserUpdated}
+                  onWithdrawn={handleWithdrawn}
+                  showToast={showToast}
+                />
+              }
+            />
+          </Routes>
+        </Layout>
+      </div>
+    </>
   );
 }

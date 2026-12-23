@@ -1,0 +1,84 @@
+/* 첫 진입 인트로: 발자국 → 핀 착지 → 시설 이름표 → 로고 글자 → 원형으로 닫힘 */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  text-align: center;
+  background: #FFFBF2;
+  clip-path: circle(150% at 50% 42%);
+  transition: clip-path .8s cubic-bezier(.7, 0, .2, 1);
+}
+.intro--done { clip-path: circle(0 at 50% 42%); pointer-events: none; }
+
+.intro__skip {
+  position: absolute;
+  top: calc(8px + env(safe-area-inset-top));
+  right: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #7A6550;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.intro__stage { position: relative; flex: none; width: min(340px, 90vw); height: 260px; }
+.intro__stage > * { position: absolute; }
+.intro__ring {
+  left: 50%;
+  top: 190px;
+  width: 300px;
+  height: 100px;
+  margin: -50px 0 0 -150px;
+  border: 2px solid #F5B820;
+  border-radius: 50%;
+  opacity: 0;
+  animation: intro-ring 1.8s ease-out 1.5s 2;
+}
+.intro__paw { width: 26px; height: 26px; fill: #C98A2B; opacity: 0; animation: intro-step .35s ease-out forwards; }
+.intro__pin {
+  left: 50%;
+  top: 36px;
+  width: 120px;
+  height: auto;
+  margin-left: -60px;
+  transform-origin: 50% 100%;
+  animation: intro-drop .9s cubic-bezier(.3, .7, .4, 1) .9s both;
+}
+.intro__spot {
+  padding: 5px 11px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #3B200C;
+  background: #fff;
+  border: 1.5px solid #F5B820;
+  border-radius: 20px;
+  animation: intro-pop .45s cubic-bezier(.3, 1.7, .5, 1) both;
+}
+.intro__name { display: flex; gap: 3px; margin-top: 14px; color: #3B200C; }
+.intro__name svg { width: auto; height: 50px; fill: currentColor; animation: intro-hop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.intro__tagline { margin-top: 14px; font-size: 16px; font-weight: 700; color: #A3520A; animation: intro-fade .6s 2.7s both; }
+
+@keyframes intro-step { to { opacity: .8; } }
+@keyframes intro-drop {
+  0% { opacity: 0; transform: translateY(-160px); }
+  55% { opacity: 1; transform: translateY(0) scale(1.15, .82); }
+  75% { transform: translateY(-18px) scale(.95, 1.06); }
+  100% { transform: none; }
+}
+@keyframes intro-ring { 0% { opacity: .9; transform: scale(.1); } 100% { opacity: 0; transform: scale(1.15); } }
+@keyframes intro-pop { from { opacity: 0; transform: scale(0); } }
+@keyframes intro-hop { from { opacity: 0; transform: translateY(24px); } }
+@keyframes intro-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro, .intro * { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+  .intro__ring { display: none; }
+}
